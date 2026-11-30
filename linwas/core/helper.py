@@ -27,12 +27,31 @@ from pathlib import Path
 from typing import Any
 
 from linwas.core import package_guard
-from linwas.core.rollback import ROLLBACK_DIR, FileBackup, RollbackRecord, load_record, save_record
+from linwas.core.rollback import (
+    ROLLBACK_DIR,
+    FileBackup,
+    RollbackRecord,
+    list_records,
+    load_record,
+    records_to_prune,
+    save_record,
+)
 from linwas.core.whitelist import ValidationError, validate
+
+_client_gone = False
 
 
 def _send(obj: dict[str, Any]) -> None:
-    print(json.dumps(obj, ensure_ascii=False), flush=True)
+    global _client_gone
+    if _client_gone:
+        return
+    try:
+        print(json.dumps(obj, ensure_ascii=False), flush=True)
+    except (BrokenPipeError, OSError):
+        # Linwas kapandı (ör. yeniden başlatıldı). Hata verip çıkmayız: süren komutun çıktısını
+        # okumayı sürdürürüz; yoksa komut (dpkg) yazarken SIGPIPE ile kesilir, paketler yarım kalır.
+        _client_gone = True
+        sys.stdout = open(os.devnull, "w", encoding="utf-8")  # noqa: SIM115
 
 
 def _ok(seq: int, message: str = "", progress: float = 1.0) -> None:
@@ -58,11 +77,15 @@ def _run(cmd: list[str], seq: int, env: dict[str, str] | None = None) -> bool:
             env={**os.environ, **env} if env else None,
         )
         assert proc.stdout is not None
+        tail: list[str] = []  # hata iletisinde asıl nedeni göstermek için son satırlar
         for line in proc.stdout:
             _send({"seq": seq, "status": "ok", "message": line.rstrip(), "progress": 0.5})
+            if line.strip():
+                tail = [*tail[-2:], line.strip()]
         proc.wait()
         if proc.returncode != 0:
-            _error(seq, f"Komut başarısız (kod {proc.returncode}): {' '.join(cmd)}")
+            message = f"Komut başarısız (kod {proc.returncode}): {' '.join(cmd)}"
+            _error(seq, "\n".join([message, *tail]))
             return False
     except FileNotFoundError:
         _error(seq, f"Komut bulunamadı: {cmd[0]!r}")
@@ -151,12 +174,120 @@ def _exec_package_autoremove(seq: int, params: dict[str, str]) -> bool:
     return _run(["apt-get", "autoremove", "--purge", "-y"], seq, env)
 
 
+def _exec_kernel_remove(seq: int, params: dict[str, str]) -> bool:
+    """Eski bir çekirdeği kaldırır. Çalışan ve en yeni çekirdek reddedilir; apt'nin deneme
+    çıktısında başka bir paket (ör. linux-image-amd64 üst paketi) gidiyorsa hiç başlanmaz."""
+    from linwas.backend import bootspace
+
+    release = params["release"]
+    kernel = next((k for k in bootspace.installed_kernels() if k.release == release), None)
+    if kernel is None or not kernel.removable:
+        _error(seq, f"Bu çekirdek kaldırılamaz (çalışan, en yeni ya da kurulu değil): {release}")
+        return False
+    packages = [p for p in (kernel.package, f"linux-headers-{release}") if _apt_installed(p)]
+    if not packages:
+        _error(seq, f"Çekirdek paketi bulunamadı: {kernel.package}")
+        return False
+    sim = subprocess.run(
+        ["apt-get", "-s", "purge", "--", *packages],
+        capture_output=True,
+        text=True,
+        timeout=120,
+        shell=False,
+        env={**os.environ, "LC_ALL": "C"},
+    )
+    removed = {ln.split()[1] for ln in sim.stdout.splitlines() if ln.startswith(("Remv ", "Purg "))}
+    extra = sorted(removed - set(packages))
+    if sim.returncode != 0 or extra:
+        _error(seq, "Başka paketler de kaldırılacaktı, durduruldu: " + ", ".join(extra))
+        return False
+    env = {"DEBIAN_FRONTEND": "noninteractive"}
+    return _run(["apt-get", "purge", "-y", "--", *packages], seq, env)
+
+
+def _exec_boot_small_initramfs(seq: int, params: dict[str, str]) -> bool:
+    """Açılış görüntüsüne yalnızca bu bilgisayarın sürücüleri (MODULES=dep, initramfs.conf(5)).
+    Yalnızca en yeni çekirdeğin görüntüsü yeniden kurulur; eskiler tam görüntüyle yedek kalır.
+    Kurulum başarısız olursa ayar geri alınır."""
+    from linwas.backend import bootspace
+
+    kernels = bootspace.installed_kernels()
+    if not kernels:
+        _error(seq, "Kurulu çekirdek bulunamadı.")
+        return False
+    newest = kernels[-1].release
+    conf = bootspace.SMALL_CONF
+    enable = params["enabled"] == "true"
+    if enable:
+        conf.parent.mkdir(parents=True, exist_ok=True)
+        conf.write_text(
+            "# Linwas: açılış görüntüsünde yalnızca bu bilgisayarın sürücüleri\nMODULES=dep\n",
+            encoding="utf-8",
+        )
+    else:
+        conf.unlink(missing_ok=True)
+    if _run(["update-initramfs", "-u", "-k", newest], seq):
+        return True
+    # Eski ayarla yeniden kur: görüntü yarım kalmasın
+    if enable:
+        conf.unlink(missing_ok=True)
+    else:
+        conf.write_text("MODULES=dep\n", encoding="utf-8")
+    _run(["update-initramfs", "-u", "-k", newest], seq)
+    return False
+
+
 def _exec_package_update_index(seq: int, params: dict[str, str]) -> bool:
     return _run(["apt-get", "update"], seq)
 
 
 def _exec_package_update_all(seq: int, params: dict[str, str]) -> bool:
-    return _run(["apt-get", "update"], seq) and _run(["apt-get", "upgrade", "-y"], seq)
+    """Bütün güncellemeler. Çekirdek (yamalar dahil) yalnızca kernel=true ile kurulur; o zaman da
+    /boot yetmiyorsa hiç başlanmaz (yoksa paketler yarım kalır)."""
+    from linwas.backend import bootspace
+    from linwas.backend.packages import list_upgradable
+    from linwas.core import autoupdate
+
+    if not _run(["apt-get", "update"], seq):
+        return False
+    kernel = params.get("kernel") == "true"
+    kernel_pending = autoupdate.kernel_held(list_upgradable())
+    held = [] if kernel else kernel_pending
+    if kernel and kernel_pending:
+        boot = bootspace.status(with_info=False)
+        if not boot.fits_new_kernel:
+            mb = 1024 * 1024
+            _error(
+                seq,
+                f"Açılış alanında (/boot) yeni çekirdek için yer yok: {boot.free // mb} MB boş, "
+                f"{boot.needed // mb} MB gerekli. Hiçbir paket değiştirilmedi.",
+            )
+            return False
+    env = {"DEBIAN_FRONTEND": "noninteractive"}
+    keep_configs = [
+        "-o",
+        "Dpkg::Options::=--force-confdef",
+        "-o",
+        "Dpkg::Options::=--force-confold",
+    ]
+    pin = autoupdate.STATE_DIR / "update-all-hold.pref"
+    try:
+        # --with-new-pkgs: yeni bağımlılık isteyen güncellemeler de kurulur; paket kaldırmaz
+        # (apt-get(8)). Çekirdek üst paketi bekletilince yeni çekirdek kurulmaz.
+        return _run(
+            [
+                "apt-get",
+                "upgrade",
+                "-y",
+                "--with-new-pkgs",
+                *keep_configs,
+                *autoupdate.hold_file(held, pin),
+            ],
+            seq,
+            env,
+        )
+    finally:
+        pin.unlink(missing_ok=True)
 
 
 def _exec_service_enable(seq: int, params: dict[str, str]) -> bool:
@@ -164,7 +295,121 @@ def _exec_service_enable(seq: int, params: dict[str, str]) -> bool:
 
 
 def _exec_service_disable(seq: int, params: dict[str, str]) -> bool:
-    return _run(["systemctl", "disable", "--", params["name"]], seq)
+    """Açılışta başlamasını kapatır (çalışıyorsa şimdilik durdurmaz). Önceden açıksa geri alma
+    kaydı yazılır (geri alınca yeniden açılır)."""
+    name = params["name"]
+    try:
+        before = subprocess.run(
+            ["systemctl", "is-enabled", "--", name],
+            capture_output=True,
+            text=True,
+            timeout=15,
+            shell=False,
+        ).stdout.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        before = ""
+    if not _run(["systemctl", "disable", "--", name], seq):
+        return False
+    if before == "enabled":
+        _save_rollback(RollbackRecord(task_label=name, services_disabled=[name]), seq)
+    return True
+
+
+# Servisi açılıştan sonra başlatan şablon birimler (systemd.timer(5) OnBootSec=). Örnek:
+# linwas-later@vboxdrv.service.timer → 2 dk sonra `systemctl start --no-block vboxdrv.service`
+LATER_DELAY = "2min"
+_LATER_UNITS = {
+    Path("/etc/systemd/system/linwas-later@.service"): (
+        "# Linwas tarafından yazıldı (Açılışı hızlandır)\n"
+        "[Unit]\nDescription=Linwas: start %i after startup\n\n"
+        "[Service]\nType=oneshot\nExecStart=/usr/bin/systemctl start --no-block %i\n"
+    ),
+    Path("/etc/systemd/system/linwas-later@.timer"): (
+        "# Linwas tarafından yazıldı (Açılışı hızlandır)\n"
+        "[Unit]\nDescription=Linwas: start %i a little after startup\n\n"
+        f"[Timer]\nOnBootSec={LATER_DELAY}\nUnit=linwas-later@%i.service\n\n"
+        "[Install]\nWantedBy=timers.target\n"
+    ),
+}
+
+
+def _later_timer(name: str) -> str:
+    unit = name if "." in name else f"{name}.service"
+    return f"linwas-later@{unit}.timer"
+
+
+def _exec_service_start_later(seq: int, params: dict[str, str]) -> bool:
+    """Açılışta başlamasını kapatır, açılıştan LATER_DELAY sonra başlatan zamanlayıcıyı açar."""
+    name = params["name"]
+    try:
+        for path, text in _LATER_UNITS.items():
+            if not path.exists() or path.read_text(encoding="utf-8") != text:
+                path.write_text(text, encoding="utf-8")
+    except OSError as exc:
+        _error(seq, f"Zamanlayıcı yazılamadı: {exc}")
+        return False
+    ok = (
+        _run(["systemctl", "daemon-reload"], seq)
+        and _run(["systemctl", "disable", "--", name], seq)
+        and _run(["systemctl", "enable", "--", _later_timer(name)], seq)
+    )
+    if ok:
+        _save_rollback(RollbackRecord(task_label=name, services_delayed=[name]), seq)
+    return ok
+
+
+def _exec_service_start_normally(seq: int, params: dict[str, str]) -> bool:
+    """Ertelemeyi ya da "program açılınca başlat"ı kaldırır, açılışta başlatır."""
+    from linwas.backend import boot_speed as bs
+
+    name = params["name"]
+    item = bs.CATALOG_BY_UNIT.get(name)
+    for desktop in item.opens if item else ():
+        path = bs.OVERRIDE_DIR / desktop
+        with contextlib.suppress(OSError):
+            if bs.OPEN_MARKER in path.read_text(encoding="utf-8", errors="replace"):
+                path.unlink()
+    # Şablon yoksa (hiç ertelenmemiş) zamanlayıcı kapatılamaz; gerek de yok
+    if Path("/etc/systemd/system/linwas-later@.timer").exists() and not _run(
+        ["systemctl", "disable", "--", _later_timer(name)], seq
+    ):
+        return False
+    return _run(["systemctl", "enable", "--", name], seq)
+
+
+def _exec_service_start_on_open(seq: int, params: dict[str, str]) -> bool:
+    """Açılışta başlamasını kapatır; programın menü kaydı önce servisi başlatacak biçimde
+    kopyalanır. Geri alma: kopya silinir, servis açılışta yeniden başlar."""
+    from linwas.backend import boot_speed as bs
+
+    name = params["name"]
+    item = bs.CATALOG_BY_UNIT.get(name)
+    sources = [bs.APPS_DIR / d for d in bs.opens_installed(item)] if item else []
+    if not sources:
+        _error(seq, f"Bu servis program açılınca başlatılamaz: {name}")
+        return False
+    dests = [bs.OVERRIDE_DIR / s.name for s in sources]
+
+    def write() -> bool:
+        try:
+            bs.OVERRIDE_DIR.mkdir(parents=True, exist_ok=True)
+            for src, dest in zip(sources, dests, strict=True):
+                text = src.read_text(encoding="utf-8", errors="replace")
+                _write_system_file(dest, bs.start_on_open_text(text, name))
+        except OSError as exc:
+            _error(seq, f"Menü kaydı yazılamadı: {exc}")
+            return False
+        # Daha önce ertelendiyse zamanlayıcı da kapansın (yoksa hata önemsiz)
+        subprocess.run(
+            ["systemctl", "disable", "--", _later_timer(name)],
+            capture_output=True,
+            timeout=30,
+            shell=False,
+        )
+        return _run(["systemctl", "disable", "--", name], seq)
+
+    record = RollbackRecord(task_label=name, services_disabled=[name])
+    return _with_file_backup(seq, name, dests, write, record=record)
 
 
 def _exec_service_restart(seq: int, params: dict[str, str]) -> bool:
@@ -172,7 +417,39 @@ def _exec_service_restart(seq: int, params: dict[str, str]) -> bool:
 
 
 def _exec_snapshot_timeshift_create(seq: int, params: dict[str, str]) -> bool:
-    return _run(["timeshift", "--create", "--comments", "Linwas otomatik yedek"], seq)
+    """Yedek diski: verilen (aday listesinde olmalı) ya da Timeshift'te ayarlı olan; ayarlı değilse
+    ya da ayarlı disk uygun değilse (ör. /boot) yeterli yeri olan en uygun disk."""
+    from linwas.backend import backups
+
+    cmd = ["timeshift", "--create", "--comments", "Linwas otomatik yedek"]
+    conf = backups.read_timeshift_conf()
+    if conf.get("btrfs_mode") == "true":
+        return _run(cmd, seq)  # BTRFS kipinde anlık görüntü sistemin kendi diskinde
+    disks = backups.backup_disks()
+    device = params.get("device", "")
+    if device and not any(d.path == device for d in disks):
+        _error(seq, f"Yedek diski uygun değil ya da bulunamadı: {device}")
+        return False
+    uuid = conf.get("backup_device_uuid")
+    configured = isinstance(uuid, str) and bool(uuid)
+    usable = configured and any(d.uuid == uuid for d in disks)
+    # Ayarlı disk takılı değilse Timeshift kendisi "aygıt yok" der; başka diske sessizce yazılmaz
+    unplugged = configured and not (Path("/dev/disk/by-uuid") / str(uuid)).exists()
+    if not device and not usable and not unplugged:
+        need = backups.system_size_bytes(conf)
+        pick = backups.pick_backup_disk(disks, need) if need else None
+        if pick is None:
+            gb = f"{need / 1024**3:.0f}" if need else "?"
+            _error(
+                seq,
+                f"Tam yedek için yeterli boş yeri olan disk yok (yaklaşık {gb} GB gerekiyor). "
+                "ext4 biçimli bir harici disk takıp yeniden deneyin.",
+            )
+            return False
+        device = pick.path
+    if device:
+        cmd += ["--snapshot-device", os.path.realpath(device)]
+    return _run(cmd, seq)
 
 
 def _exec_firmware_fwupd_update(seq: int, params: dict[str, str]) -> bool:
@@ -193,6 +470,11 @@ def _exec_apt_clean(seq: int, params: dict[str, str]) -> bool:
 
 def _exec_journal_vacuum(seq: int, params: dict[str, str]) -> bool:
     return _run(["journalctl", "--vacuum-size=100M"], seq)
+
+
+def _exec_flatpak_remove_unused(seq: int, params: dict[str, str]) -> bool:
+    # Sabitlenmiş (pin) ortamlara Flatpak dokunmaz
+    return _run(["flatpak", "uninstall", "--unused", "-y", "--noninteractive", "--system"], seq)
 
 
 def _exec_apt_add_key(seq: int, params: dict[str, str]) -> bool:
@@ -293,10 +575,13 @@ def _blocked_message(blocked: list[package_guard.BlockedPackage]) -> str:
 
 def _save_rollback(record: RollbackRecord, seq: int) -> None:
     """Geri alma kaydını yazar; yazılamazsa kaldırma başarılı sayılır, uyarı verilir."""
+    record.run_id = _run_id
     try:
         save_record(record)
     except OSError as exc:
         _send({"seq": seq, "status": "ok", "message": f"Geri alma kaydı yazılamadı: {exc}"})
+    for old in records_to_prune(list_records()):
+        shutil.rmtree(ROLLBACK_DIR / old, ignore_errors=True)
 
 
 def _remove_apt(seq: int, name: str, purge: bool) -> bool:
@@ -638,12 +923,45 @@ def _write_system_file(path: Path, text: str) -> None:
     os.replace(tmp, path)
 
 
+def _update_grub(seq: int) -> bool:
+    grub = shutil.which("update-grub")
+    return _run([grub] if grub else ["grub-mkconfig", "-o", "/boot/grub/grub.cfg"], seq)
+
+
 def _update_boot(seq: int) -> bool:
     """initramfs ve GRUB menüsünü yeniden oluşturur (yeni çekirdek satırı açılışta geçerli olur)."""
     if not _run(["update-initramfs", "-u"], seq):
         return False
-    grub = shutil.which("update-grub")
-    return _run([grub] if grub else ["grub-mkconfig", "-o", "/boot/grub/grub.cfg"], seq)
+    return _update_grub(seq)
+
+
+def _exec_boot_shorten_menu(seq: int, params: dict[str, str]) -> bool:
+    """Açılış menüsü bekleme süresini kısaltır (yedekli; Yedekler'den geri alınır)."""
+    from linwas.backend import boot_speed as bs
+
+    current = bs.menu_timeout()
+    if current is None:
+        _error(seq, "GRUB bekleme süresi okunamadı")
+        return False
+    try:
+        grub_cfg = bs.GRUB_CFG.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        grub_cfg = ""
+    target = bs.menu_target(current, bs.has_other_os(grub_cfg))
+    if target == current:
+        _send({"seq": seq, "status": "ok", "message": f"Zaten {current} sn"})
+        return True
+
+    def write() -> bool:
+        bs.GRUB_DROPIN_DIR.mkdir(parents=True, exist_ok=True)
+        _write_system_file(
+            bs.MENU_DROPIN,
+            f"# Linwas: Açılışı hızlandır › açılış menüsü (önceki: {current} sn)\n"
+            f"GRUB_TIMEOUT={target}\n",
+        )
+        return _update_grub(seq)
+
+    return _with_file_backup(seq, "boot.shorten_menu", [bs.MENU_DROPIN], write)
 
 
 def _exec_hibernate_setup(seq: int, params: dict[str, str]) -> bool:
@@ -815,6 +1133,12 @@ def _exec_autoupdate_configure(seq: int, params: dict[str, str]) -> bool:
         enabled=params["enabled"] == "true",
         snapshot=params["snapshot"] == "true",
         pause_weeks=int(params["pause_weeks"]),
+        dl_limit_kb=int(params["dl_limit_kb"]) if "dl_limit_kb" in params else None,
+        selection=params.get("selection"),
+        apps=[a for a in params["apps"].split(",") if a] if "apps" in params else None,
+        always_security=(
+            params["always_security"] == "true" if "always_security" in params else None
+        ),
     )
     try:
         autoupdate.write_config(cfg)
@@ -822,6 +1146,65 @@ def _exec_autoupdate_configure(seq: int, params: dict[str, str]) -> bool:
         _error(seq, f"Ayar yazılamadı: {exc}")
         return False
     return True
+
+
+def _exec_autoupdate_set_app(seq: int, params: dict[str, str]) -> bool:
+    """Tek programın otomatik güncellemesini açar/kapatır (o anki ayarın üzerine)."""
+    from linwas.core import autoupdate
+    from linwas.core.whitelist import MAX_APP_REFS
+
+    cfg = autoupdate.with_app(autoupdate.load_config(), params["app"], params["auto"] == "true")
+    if len(cfg.apps) > MAX_APP_REFS:
+        _error(seq, f"En çok {MAX_APP_REFS} program seçilebilir")
+        return False
+    try:
+        autoupdate.write_config(cfg)
+    except OSError as exc:
+        _error(seq, f"Ayar yazılamadı: {exc}")
+        return False
+    return True
+
+
+def _exec_netshape_start(seq: int, params: dict[str, str]) -> bool:
+    from linwas.core import netshape
+
+    error = netshape.start(
+        params["iface"],
+        int(params["down_mbit"]),
+        int(params["up_mbit"]),
+        int(params["minutes"]),
+        params["list"],
+    )
+    if error:
+        _error(seq, error)
+    return not error
+
+
+def _exec_netshape_priority_set(seq: int, params: dict[str, str]) -> bool:
+    from linwas.core import netshape
+
+    error = netshape.priority_set(
+        params["list"], params["uuid"], int(params["down_mbit"]), int(params["up_mbit"])
+    )
+    if error:
+        _error(seq, error)
+    return not error
+
+
+def _exec_netshape_priority_off(seq: int, params: dict[str, str]) -> bool:
+    from linwas.core import netshape
+
+    netshape.priority_off()
+    return True
+
+
+def _exec_netshape_stop(seq: int, params: dict[str, str]) -> bool:
+    from linwas.core import netshape
+
+    if netshape.stop():
+        return True
+    _error(seq, "Akıcılık modu kapatılamadı; bilgisayarı yeniden başlatmak kuralları siler.")
+    return False
 
 
 def _exec_power_schedule_reboot(seq: int, params: dict[str, str]) -> bool:
@@ -966,21 +1349,45 @@ _RESTORABLE_PREFIXES = (
     "/etc/linwas/",
     "/usr/local/share/linwas/",
     "/usr/share/linwas/",
+    "/etc/UPower/UPower.conf",  # power.save_config yedekliyor (_POWER_FILES)
+    "/etc/default/grub.d/zz-linwas-",  # boot.shorten_menu
+    "/usr/local/share/applications/virtualbox",  # service.start_on_open (boot_speed.CATALOG)
 )
 
 
 def _restorable(path: Path) -> bool:
+    """İzinli önek altında ve yolun hiçbir parçası sembolik bağlantı değil (root yazımı başka
+    yere sapmasın)."""
     text = str(path)
-    return ".." not in path.parts and any(text.startswith(p) for p in _RESTORABLE_PREFIXES)
+    return (
+        path.is_absolute()
+        and ".." not in path.parts
+        and any(text.startswith(p) for p in _RESTORABLE_PREFIXES)
+        and os.path.realpath(path) == text
+    )
 
 
-def _with_file_backup(seq: int, label: str, paths: list[Path], write: Any) -> bool:
-    """Dosyaları yedekler, `write()` çalıştırır, başarılıysa geri alma kaydını yazar."""
-    record = RollbackRecord(task_label=label)
+def _replace_file(src: Path, dest: Path) -> None:
+    """`dest`'i `src`'nin kopyasıyla atomik değiştirir (yarım yazılmış dosya kalmaz)."""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_name(f".{dest.name}.linwas-tmp")
+    shutil.copy2(src, tmp)
+    os.replace(tmp, dest)
+
+
+def _with_file_backup(
+    seq: int, label: str, paths: list[Path], write: Any, record: RollbackRecord | None = None
+) -> bool:
+    """Dosyaları yedekler, `write()` çalıştırır, başarılıysa geri alma kaydını yazar. `record`
+    verilirse dosya yedekleri ona eklenir (ör. kapatılan servis de aynı kayıtla geri alınsın)."""
+    record = record or RollbackRecord(task_label=label)
     files_dir = ROLLBACK_DIR / record.id / "files"
     for i, path in enumerate(paths):
         backup = ""
-        if path.is_file() and not path.is_symlink():
+        if not _restorable(path):
+            _error(seq, f"Bu dosya güvenle yedeklenemez: {path}")
+            return False
+        if path.is_file():
             try:
                 files_dir.mkdir(parents=True, exist_ok=True)
                 dest = files_dir / str(i)
@@ -990,38 +1397,57 @@ def _with_file_backup(seq: int, label: str, paths: list[Path], write: Any) -> bo
                 _error(seq, f"Yedek alınamadı: {exc}")
                 return False
         record.file_backups.append(FileBackup(str(path), backup))
-    if not write():
-        shutil.rmtree(ROLLBACK_DIR / record.id, ignore_errors=True)
-        return False
+    ok = write()
+    # Başarısız da olsa kaydedilir: yazıcı bazı dosyaları değiştirmiş olabilir, geri alınabilsin
     _save_rollback(record, seq)
-    return True
+    return ok
 
 
 def _exec_rollback_restore_files(seq: int, params: dict[str, str]) -> bool:
+    """Önce bütün dosyalar denetlenir (yarıda reddedilip kısmen geri yüklenmesin), sonra her
+    dosya atomik yazılır. Tekrar çalıştırmak güvenlidir (aynı sonucu verir)."""
     try:
         record = load_record(params["record_id"])
     except (OSError, ValueError, KeyError, TypeError) as exc:
         _error(seq, f"Geri alma kaydı okunamadı: {exc}")
         return False
     record_dir = (ROLLBACK_DIR / record.id).resolve()
+    plan: list[tuple[Path, Path | None]] = []
     for fb in record.file_backups:
         original = Path(fb.original_path)
         if not _restorable(original):
             _error(seq, f"Bu dosya geri yüklenemez: {original}")
             return False
+        backup = Path(fb.backup_path).resolve() if fb.backup_path else None
+        if backup is not None and (record_dir not in backup.parents or not backup.is_file()):
+            _error(seq, f"Yedek bulunamadı ya da kayıt dizini dışında: {backup}")
+            return False
+        plan.append((original, backup))
+    for original, backup in plan:
         try:
-            if fb.backup_path:
-                backup = Path(fb.backup_path).resolve()
-                if record_dir not in backup.parents:
-                    _error(seq, f"Yedek kayıt dizini dışında: {backup}")
-                    return False
-                shutil.copy2(backup, original)
+            if backup is not None:
+                _replace_file(backup, original)
             else:
                 original.unlink(missing_ok=True)
         except OSError as exc:
             _error(seq, f"Geri yüklenemedi ({original}): {exc}")
             return False
         _send({"seq": seq, "status": "ok", "message": f"Geri yüklendi: {original}"})
+    if any(str(o).startswith("/etc/default/grub.d/") for o, _ in plan):
+        _update_grub(seq)  # geri yüklenen ayar menüye işlensin
+    if any(str(o) == "/etc/UPower/UPower.conf" for o, _ in plan):
+        subprocess.run(
+            ["systemctl", "try-restart", "upower.service"],
+            capture_output=True,
+            timeout=30,
+            shell=False,
+        )
+    return True
+
+
+def _exec_rollback_delete_record(seq: int, params: dict[str, str]) -> bool:
+    """Kaydı siler (kimlik whitelist'te uuid olarak doğrulandı)."""
+    shutil.rmtree(ROLLBACK_DIR / params["record_id"], ignore_errors=True)
     return True
 
 
@@ -1080,10 +1506,15 @@ _EXECUTORS: dict[str, Any] = {
     "clock.fix": _exec_clock_fix,
     "package.autoremove": _exec_package_autoremove,
     "package.fix_broken": _exec_package_fix_broken,
+    "kernel.remove": _exec_kernel_remove,
+    "boot.small_initramfs": _exec_boot_small_initramfs,
     "package.update_all": _exec_package_update_all,
     "service.enable": _exec_service_enable,
     "service.disable": _exec_service_disable,
     "service.restart": _exec_service_restart,
+    "service.start_later": _exec_service_start_later,
+    "service.start_normally": _exec_service_start_normally,
+    "service.start_on_open": _exec_service_start_on_open,
     # Dosya yazan işlemler önce yedek alır (hızlı geri alma)
     "apt.add_key": lambda seq, p: _with_file_backup(
         seq, p["keyring_path"], [Path(p["keyring_path"])], lambda: _exec_apt_add_key(seq, p)
@@ -1097,6 +1528,7 @@ _EXECUTORS: dict[str, Any] = {
     "deb.install": _exec_deb_install,
     "file.write_text": _exec_file_write_text,
     "rollback.restore_files": _exec_rollback_restore_files,
+    "rollback.delete_record": _exec_rollback_delete_record,
     "snapshot.timeshift_create": _exec_snapshot_timeshift_create,
     "wine.setup": _exec_wine_setup,
     "flatpak.setup": _exec_flatpak_setup,
@@ -1108,6 +1540,12 @@ _EXECUTORS: dict[str, Any] = {
     "kernel.install_backports": _exec_kernel_install_backports,
     "secureboot.enroll_mok": _exec_secureboot_enroll_mok,
     "autoupdate.configure": _exec_autoupdate_configure,
+    "autoupdate.set_app": _exec_autoupdate_set_app,
+    "boot.shorten_menu": _exec_boot_shorten_menu,
+    "netshape.start": _exec_netshape_start,
+    "netshape.priority_set": _exec_netshape_priority_set,
+    "netshape.priority_off": _exec_netshape_priority_off,
+    "netshape.stop": _exec_netshape_stop,
     "power.schedule_reboot": _exec_power_schedule_reboot,
     "power.cancel_reboot": _exec_power_cancel_reboot,
     "snapshot.timeshift_restore": _exec_snapshot_timeshift_restore,
@@ -1115,12 +1553,21 @@ _EXECUTORS: dict[str, Any] = {
     "firmware.fwupd_update": _exec_firmware_fwupd_update,
     "apt.clean": _exec_apt_clean,
     "journal.vacuum": _exec_journal_vacuum,
+    "flatpak.remove_unused": _exec_flatpak_remove_unused,
 }
+
+
+_RE_RUN_ID = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+_run_id = ""  # o anki isteğin görev kimliği; geri alma kayıtlarına yazılır
 
 
 def _handle(request: dict[str, Any]) -> bool:
     """Tek isteği işler. False dönerse bağlantı kesilmeli."""
+    global _run_id
     seq = request.get("seq", 0)
+    run_id = request.get("run_id", "")
+    # Yalnızca uuid kabul edilir (kayda yazılan, arayüzün eşleştirdiği bir etiket)
+    _run_id = run_id if isinstance(run_id, str) and _RE_RUN_ID.match(run_id) else ""
     op_id = request.get("op_id", "")
     raw_params = request.get("params", {})
 
@@ -1135,7 +1582,11 @@ def _handle(request: dict[str, Any]) -> bool:
         _error(seq, f"Uygulayıcı bulunamadı: {op_id!r}")
         return False
 
-    success = executor(seq, params)
+    try:
+        success = executor(seq, params)
+    except Exception as exc:  # noqa: BLE001 - zaman aşımı, disk dolu vb.: arayüze sade hata dönsün
+        _error(seq, f"{op_id} başarısız: {type(exc).__name__}: {exc}")
+        return False
     if success:
         _ok(seq, "Tamamlandı")
     return success

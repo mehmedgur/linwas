@@ -65,6 +65,26 @@ class ParamKind(Enum):
     POWER_CONFIG = "power_config"
     # Hazırda bekletme swap dosyası boyutu (GiB, 1–256)
     SWAP_SIZE_GB = "swap_size_gb"
+    # Ağ arayüzü adı (ör. wlp2s0)
+    NET_IFACE = "net_iface"
+    # Şekillendirme hızı (Mbit/sn, 1–10000)
+    MBIT = "mbit"
+    # Akıcılık modu süresi (dakika, 15–480)
+    SHAPE_MINUTES = "shape_minutes"
+    # Program/servis öncelikleri: "firefox-esr=low,docker.service=high"; boş olabilir
+    NET_PRIORITIES = "net_priorities"
+    # İndirme hız sınırı (KB/sn); 0 = sınırsız
+    DL_LIMIT_KB = "dl_limit_kb"
+    # Kurulu çekirdek sürümü (uname -r biçimi), ör. 6.12.113+deb13-amd64
+    KERNEL_RELEASE = "kernel_release"
+    # Blok aygıt yolu (ör. /dev/sdb1, /dev/mapper/vg-root); helper ayrıca aday listesinde arar
+    BLOCK_DEVICE = "block_device"
+    # Otomatik güncelleme kipi: all | except | only
+    AUTOUPDATE_SELECTION = "autoupdate_selection"
+    # Virgülle ayrılmış "apt:<paket>" / "flatpak:<kimlik>" listesi; boş olabilir
+    APP_REFS = "app_refs"
+    # Tek öğe: "apt:<paket>" ya da "flatpak:<kimlik>"
+    APP_REF = "app_ref"
 
 
 @dataclass(frozen=True)
@@ -304,6 +324,95 @@ def _validate_text(value: str) -> str:
     return value
 
 
+_RE_NET_IFACE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.:\-]{0,14}$")
+
+
+def _validate_net_iface(value: str) -> str:
+    if not _RE_NET_IFACE.match(value):
+        raise ValidationError(f"Geçersiz ağ arayüzü: {value!r}")
+    return value
+
+
+_RE_BLOCK_DEVICE = re.compile(
+    r"^/dev/(?:mapper/[A-Za-z0-9][A-Za-z0-9_.+-]{0,120}|[a-z][a-z0-9]{1,31})$"
+)
+
+
+def _validate_block_device(value: str) -> str:
+    if not _RE_BLOCK_DEVICE.match(value):
+        raise ValidationError(f"Geçersiz aygıt: {value!r}")
+    return value
+
+
+def _validate_int_range(value: str, low: int, high: int, what: str) -> str:
+    if not re.fullmatch(r"[1-9][0-9]{0,4}", value) or not low <= int(value) <= high:
+        raise ValidationError(f"Geçersiz {what}: {value!r}")
+    return value
+
+
+def _validate_mbit(value: str) -> str:
+    return _validate_int_range(value, 1, 10000, "hız")
+
+
+def _validate_shape_minutes(value: str) -> str:
+    return _validate_int_range(value, 15, 480, "süre")
+
+
+def _validate_kernel_release(value: str) -> str:
+    from linwas.backend import bootspace
+
+    if not bootspace.valid_release(value):
+        raise ValidationError(f"Geçersiz çekirdek sürümü: {value!r}")
+    return value
+
+
+def _validate_net_priorities(value: str) -> str:
+    from linwas.core import netshape
+
+    try:
+        netshape.parse_priorities(value)
+    except ValueError as exc:
+        raise ValidationError(f"Geçersiz öncelik listesi: {value!r}") from exc
+    return value
+
+
+AUTOUPDATE_SELECTIONS = ("all", "except", "only")
+MAX_APP_REFS = 200
+
+
+def _validate_autoupdate_selection(value: str) -> str:
+    if value not in AUTOUPDATE_SELECTIONS:
+        raise ValidationError(f"Geçersiz güncelleme kipi: {value!r}")
+    return value
+
+
+def validate_app_ref(value: str) -> str:
+    """Otomatik güncelleme seçimindeki tek öğe: "apt:<paket>" ya da "flatpak:<kimlik>"."""
+    kind, _, name = value.partition(":")
+    if kind == "apt":
+        _validate_package_name(name)
+    elif kind == "flatpak":
+        _validate_flatpak_id(name)
+    else:
+        raise ValidationError(f"Geçersiz uygulama: {value!r}")
+    return value
+
+
+def _validate_app_refs(value: str) -> str:
+    items = value.split(",") if value else []
+    if len(items) > MAX_APP_REFS:
+        raise ValidationError(f"En çok {MAX_APP_REFS} uygulama seçilebilir")
+    for item in items:
+        validate_app_ref(item)
+    return value
+
+
+def _validate_dl_limit_kb(value: str) -> str:
+    if value == "0":
+        return value
+    return _validate_int_range(value, 1, 99999, "hız sınırı")
+
+
 _VALIDATORS: dict[ParamKind, object] = {
     ParamKind.PACKAGE_NAME: _validate_package_name,
     ParamKind.SERVICE_NAME: _validate_service_name,
@@ -322,6 +431,16 @@ _VALIDATORS: dict[ParamKind, object] = {
     ParamKind.BOOL: _validate_bool,
     ParamKind.PAUSE_WEEKS: _validate_pause_weeks,
     ParamKind.CLOCK_TIME: _validate_clock_time,
+    ParamKind.NET_IFACE: _validate_net_iface,
+    ParamKind.MBIT: _validate_mbit,
+    ParamKind.BLOCK_DEVICE: _validate_block_device,
+    ParamKind.SHAPE_MINUTES: _validate_shape_minutes,
+    ParamKind.NET_PRIORITIES: _validate_net_priorities,
+    ParamKind.KERNEL_RELEASE: _validate_kernel_release,
+    ParamKind.DL_LIMIT_KB: _validate_dl_limit_kb,
+    ParamKind.AUTOUPDATE_SELECTION: _validate_autoupdate_selection,
+    ParamKind.APP_REFS: _validate_app_refs,
+    ParamKind.APP_REF: validate_app_ref,
     ParamKind.MOK_PASSWORD: _validate_mok_password,
     ParamKind.FWUPD_DEVICE_ID: _validate_fwupd_device_id,
     ParamKind.BACKPORTS_SUITE: _validate_backports_suite,
@@ -465,12 +584,58 @@ OPERATIONS: dict[str, OperationSpec] = {
         risk=RiskLevel.MEDIUM,
         label="Restore files to how they were before",
     ),
-    "autoupdate.configure": _op(
-        ("enabled", ParamKind.BOOL),
-        ("snapshot", ParamKind.BOOL),
-        ("pause_weeks", ParamKind.PAUSE_WEEKS),
+    "rollback.delete_record": _op(
+        ("record_id", ParamKind.RECORD_ID),
+        risk=RiskLevel.LOW,
+        label="Delete a quick rollback record",
+    ),
+    "autoupdate.configure": OperationSpec(
+        params=[
+            ParamSpec("enabled", ParamKind.BOOL),
+            ParamSpec("snapshot", ParamKind.BOOL),
+            ParamSpec("pause_weeks", ParamKind.PAUSE_WEEKS),
+            ParamSpec("dl_limit_kb", ParamKind.DL_LIMIT_KB, required=False),
+            ParamSpec("selection", ParamKind.AUTOUPDATE_SELECTION, required=False),
+            ParamSpec("apps", ParamKind.APP_REFS, required=False),
+            ParamSpec("always_security", ParamKind.BOOL, required=False),
+        ],
         risk=RiskLevel.LOW,
         label="Change automatic update settings",
+    ),
+    # Açılışı hızlandır › açılış menüsü; süreyi helper kendisi seçer (başka sistem varsa 3 sn)
+    "boot.shorten_menu": OperationSpec(
+        params=[], risk=RiskLevel.MEDIUM, label="Shorten the boot menu wait"
+    ),
+    # Kurulu programlar › "Otomatik güncellensin": göreli değişiklik (kuyrukta birikenler
+    # birbirinin üstüne yazmaz; helper o anki ayara uygular)
+    "autoupdate.set_app": _op(
+        ("app", ParamKind.APP_REF),
+        ("auto", ParamKind.BOOL),
+        risk=RiskLevel.LOW,
+        label="Change automatic updates for a program",
+    ),
+    "netshape.start": _op(
+        ("iface", ParamKind.NET_IFACE),
+        ("down_mbit", ParamKind.MBIT),
+        ("up_mbit", ParamKind.MBIT),
+        ("minutes", ParamKind.SHAPE_MINUTES),
+        ("list", ParamKind.NET_PRIORITIES),
+        risk=RiskLevel.MEDIUM,
+        label="Turn on smooth connection mode",
+    ),
+    "netshape.priority_set": _op(
+        ("list", ParamKind.NET_PRIORITIES),
+        ("uuid", ParamKind.RECORD_ID),
+        ("down_mbit", ParamKind.MBIT),
+        ("up_mbit", ParamKind.MBIT),
+        risk=RiskLevel.MEDIUM,
+        label="Change network priorities",
+    ),
+    "netshape.priority_off": OperationSpec(
+        params=[], risk=RiskLevel.LOW, label="Turn off program priority"
+    ),
+    "netshape.stop": OperationSpec(
+        params=[], risk=RiskLevel.LOW, label="Turn off smooth connection mode"
     ),
     "power.schedule_reboot": _op(
         ("time", ParamKind.CLOCK_TIME),
@@ -528,10 +693,12 @@ OPERATIONS: dict[str, OperationSpec] = {
         risk=RiskLevel.MEDIUM,
         label="Install Microsoft core fonts (licence accepted)",
     ),
-    "package.update_all": OperationSpec(
-        params=[],
+    # kernel=true verilmezse çekirdek paketleri (yamalar dahil) kurulu sürümde tutulur
+    "package.update_all": _op(
+        ("kernel", ParamKind.BOOL),
         risk=RiskLevel.LOW,
         label="Update all packages",
+        required=False,
     ),
     # Yarım kalmış kurulumları tamamla ve kırık bağımlılıkları onar
     "clock.fix": OperationSpec(
@@ -543,6 +710,16 @@ OPERATIONS: dict[str, OperationSpec] = {
         params=[],
         risk=RiskLevel.MEDIUM,
         label="Remove old kernels and packages that are no longer needed",
+    ),
+    "kernel.remove": _op(
+        ("release", ParamKind.KERNEL_RELEASE),
+        risk=RiskLevel.HIGH,
+        label="Remove an old kernel",
+    ),
+    "boot.small_initramfs": _op(
+        ("enabled", ParamKind.BOOL),
+        risk=RiskLevel.MEDIUM,
+        label="Change the size of the boot image",
     ),
     "package.fix_broken": OperationSpec(
         params=[],
@@ -569,6 +746,22 @@ OPERATIONS: dict[str, OperationSpec] = {
         risk=RiskLevel.LOW,
         label="Restart service",
     ),
+    # Açılışta değil, açılıştan LATER_DELAY sonra başlat (linwas-later@.timer)
+    "service.start_later": _op(
+        ("name", ParamKind.SERVICE_NAME),
+        risk=RiskLevel.MEDIUM,
+        label="Start service a little after startup",
+    ),
+    "service.start_on_open": _op(
+        ("name", ParamKind.SERVICE_NAME),
+        risk=RiskLevel.MEDIUM,
+        label="Start a service when its program opens",
+    ),
+    "service.start_normally": _op(
+        ("name", ParamKind.SERVICE_NAME),
+        risk=RiskLevel.LOW,
+        label="Start service at startup again",
+    ),
     "apt.add_key": _op(
         ("url", ParamKind.HTTPS_URL),
         ("keyring_path", ParamKind.KEYRING_PATH),
@@ -593,7 +786,8 @@ OPERATIONS: dict[str, OperationSpec] = {
         label="Write configuration file",
     ),
     "snapshot.timeshift_create": OperationSpec(
-        params=[],
+        # device yoksa helper uygun diski kendisi seçer (/boot asla)
+        params=[ParamSpec("device", ParamKind.BLOCK_DEVICE, required=False)],
         risk=RiskLevel.LOW,
         label="Create Timeshift snapshot",
     ),
@@ -621,6 +815,11 @@ OPERATIONS: dict[str, OperationSpec] = {
         params=[],
         risk=RiskLevel.LOW,
         label="Trim system journal logs",
+    ),
+    "flatpak.remove_unused": OperationSpec(
+        params=[],
+        risk=RiskLevel.LOW,
+        label="Remove unused Flatpak runtimes",
     ),
 }
 

@@ -17,10 +17,13 @@ from __future__ import annotations
 import json
 import uuid
 from dataclasses import asdict, dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROLLBACK_DIR = Path("/var/lib/linwas/rollback")
+# Saklama: bu kadar günden eski kayıtlar silinir, ama en yeni KEEP_MIN kayıt her zaman kalır
+MAX_AGE_DAYS = 30
+KEEP_MIN = 20
 
 
 @dataclass
@@ -52,7 +55,14 @@ class RollbackRecord:
     # Kurulan Flatpak uygulamaları ve snap'ler (geri almada kaldırılır)
     flatpaks_installed: list[str] = field(default_factory=list)
     snaps_installed: list[str] = field(default_factory=list)
+    # Açılışta başlaması kapatılan servisler (geri almada yeniden açılır)
+    services_disabled: list[str] = field(default_factory=list)
+    # Açılıştan sonraya ertelenen servisler (geri almada yeniden açılışta başlar)
+    services_delayed: list[str] = field(default_factory=list)
     id: str = field(default_factory=lambda: str(uuid.uuid4()))
+    # Kaydı yazan görevin kimliği (Task.id): arayüz yalnızca kendi görevlerinin kayıtlarını alır,
+    # aynı anda çalışan başka bir Linwas'ın kayıtları karışmaz. Eski kayıtlarda boş.
+    run_id: str = ""
     timestamp: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
     def to_json(self) -> str:
@@ -92,6 +102,11 @@ def load_record(record_id: str, base_dir: Path = ROLLBACK_DIR) -> RollbackRecord
     return RollbackRecord.from_json(path.read_text(encoding="utf-8"))
 
 
+def records_for_runs(run_ids: set[str], base_dir: Path = ROLLBACK_DIR) -> list[RollbackRecord]:
+    """Verilen görevlerin yazdığı kayıtlar (yeniden eskiye)."""
+    return [r for r in list_records(base_dir) if r.run_id and r.run_id in run_ids]
+
+
 def records_since(timestamp: str, base_dir: Path = ROLLBACK_DIR) -> list[RollbackRecord]:
     """Verilen ISO zamandan (dahil) sonra oluşturulan kayıtları döner."""
     return [r for r in list_records(base_dir) if r.timestamp >= timestamp]
@@ -118,6 +133,13 @@ def list_records(base_dir: Path = ROLLBACK_DIR) -> list[RollbackRecord]:
     return records
 
 
+def records_to_prune(records: list[RollbackRecord], now: datetime | None = None) -> list[str]:
+    """Silinecek kayıt kimlikleri: en yeni KEEP_MIN dışındakilerden MAX_AGE_DAYS'ten eskiler.
+    `records` yeniden eskiye sıralı olmalı (list_records öyle döner)."""
+    limit = ((now or datetime.now(timezone.utc)) - timedelta(days=MAX_AGE_DAYS)).isoformat()
+    return [r.id for r in records[KEEP_MIN:] if r.timestamp < limit]
+
+
 def undo_ops(record: RollbackRecord) -> list[tuple[str, dict[str, str]]]:
     """Kaydı geri almak için gereken işlem listesini (op_id, params) döner.
 
@@ -137,6 +159,11 @@ def undo_ops(record: RollbackRecord) -> list[tuple[str, dict[str, str]]]:
     for snap in record.snaps_installed:
         ops.append(("app.remove_snap", {"name": snap}))
 
+    for unit in record.services_disabled:
+        ops.append(("service.enable", {"name": unit}))
+    for unit in record.services_delayed:
+        ops.append(("service.start_normally", {"name": unit}))
+
     # Kaldırılmış paketleri yeniden kur
     for pkg in record.packages_to_remove:
         ops.append(("package.install", {"name": pkg}))
@@ -148,4 +175,16 @@ def undo_ops(record: RollbackRecord) -> list[tuple[str, dict[str, str]]]:
         op = "snap.install_classic" if snap in record.snaps_classic else "snap.install"
         ops.append((op, {"name": snap}))
 
+    return ops
+
+
+def undo_task_ops(records: list[RollbackRecord]) -> list[tuple[str, dict[str, str]]]:
+    """Kayıtları (yeniden eskiye) geri alan adımlar; her kaydın sonunda kayıt silinir. Görev ilk
+    hatada durduğu için kayıt yalnızca geri alma tamamlanınca silinir; yarıda kalırsa kayıt
+    durur ve tekrar denenebilir (adımlar tekrar çalıştırmaya dayanıklı)."""
+    ops: list[tuple[str, dict[str, str]]] = []
+    for record in records:
+        steps = undo_ops(record)
+        if steps:
+            ops += [*steps, ("rollback.delete_record", {"record_id": record.id})]
     return ops
