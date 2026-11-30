@@ -21,18 +21,20 @@ from PySide6.QtCore import (
     QObject,
     QProcess,
     Qt,
-    QThread,
     QTime,
     Signal,
 )
 from PySide6.QtWidgets import (
+    QButtonGroup,
     QCheckBox,
+    QComboBox,
     QFrame,
     QHBoxLayout,
     QLabel,
     QMenu,
     QMessageBox,
     QPushButton,
+    QRadioButton,
     QScrollArea,
     QStackedWidget,
     QTimeEdit,
@@ -40,17 +42,19 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from linwas.backend import bootspace
 from linwas.backend.drivers import DriverCandidate, DriverCategory, list_drivers
-from linwas.backend.packages import apt_cache_age_hours, list_upgradable
+from linwas.backend.packages import apt_cache_age_hours, is_kernel_package, list_upgradable
 from linwas.backend.update_history import HistoryRecord, load_history
 from linwas.core import autoupdate
 from linwas.core.tasks import Task, TaskStep
-from linwas.ui import icons
+from linwas.ui import icons, reboot_warning
 from linwas.ui.pages.base import BasePage
 from linwas.ui.pages.drivers import DriversPage
 from linwas.ui.pages.firmware_view import FirmwareView
 from linwas.ui.pages.updates import UpdatesPage
 from linwas.ui.widgets.card import Card
+from linwas.ui.widgets.jobs import Worker
 
 
 def tr(text: str) -> str:
@@ -80,6 +84,8 @@ def _last_check_text() -> str:
 class _Summary:
     updates: int = 0
     security: int = 0
+    kernel_update: bool = False  # bekleyenlerde yeni çekirdek var mı
+    boot_full: bool = False  # açılış alanı yeni çekirdeğe yetmiyor
     drivers: list[DriverCandidate] = field(default_factory=list)
     reboot: bool = False
     scheduled: datetime | None = None
@@ -96,7 +102,7 @@ class _Summary:
         )
 
 
-class _SummaryWorker(QThread):
+class _SummaryWorker(Worker):
     done = Signal(object)  # _Summary
 
     def run(self) -> None:
@@ -105,6 +111,8 @@ class _SummaryWorker(QThread):
             pkgs = list_upgradable()
             s.updates = len(pkgs)
             s.security = sum(1 for p in pkgs if p.is_security)
+            s.kernel_update = any(is_kernel_package(p.name) for p in pkgs)
+            s.boot_full = s.kernel_update and not bootspace.status(with_info=False).fits_new_kernel
         except Exception:
             pass
         with contextlib.suppress(Exception):
@@ -116,7 +124,7 @@ class _SummaryWorker(QThread):
         self.done.emit(s)
 
 
-class _HistoryWorker(QThread):
+class _HistoryWorker(Worker):
     done = Signal(list)  # list[HistoryRecord]
 
     def __init__(self, parent: QObject | None = None, limit: int = 200) -> None:
@@ -280,7 +288,8 @@ class _HistoryView(QWidget):
 
 
 class _AdvancedView(QWidget):
-    configure = Signal(bool, bool, int)  # (açık, yedek, duraklatma haftası; -1 = değiştirme)
+    # (açık, yedek, (kip, uygulamalar, güvenlik her zaman))
+    configure = Signal(bool, bool, object)
 
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -296,8 +305,46 @@ class _AdvancedView(QWidget):
         h = QLabel(tr("Automatic updates"), card)
         h.setObjectName("H2")
         card.layout.addWidget(h)
-        self._enabled = QCheckBox(tr("Install system and security updates automatically"), card)
+        self._enabled = QCheckBox(
+            tr("Install system, security and Flatpak app updates automatically"), card
+        )
         card.layout.addWidget(self._enabled)
+
+        card.layout.addWidget(QLabel(tr("Which apps should be updated?"), card))
+        self._mode_group = QButtonGroup(self)
+        self._modes: dict[str, QRadioButton] = {}
+        for key, text in (
+            ("all", tr("All apps (recommended)")),
+            ("except", tr("All apps except the ones I choose")),
+            ("only", tr("Only the apps I choose")),
+        ):
+            radio = QRadioButton(text, card)
+            self._mode_group.addButton(radio)
+            self._modes[key] = radio
+            radio.toggled.connect(self._changed)
+            card.layout.addWidget(radio)
+        apps_row = QHBoxLayout()
+        self._choose = QPushButton(tr("Choose apps…"), card)
+        self._choose.clicked.connect(self._choose_apps)
+        apps_row.addWidget(self._choose)
+        self._apps_label = QLabel("", card)
+        self._apps_label.setObjectName("Secondary")
+        apps_row.addWidget(self._apps_label)
+        apps_row.addStretch(1)
+        card.layout.addLayout(apps_row)
+        self._security = QCheckBox(
+            tr("Still install security updates and system components (recommended)"), card
+        )
+        self._security.toggled.connect(self._changed)
+        card.layout.addWidget(self._security)
+        self._security_warn = QLabel(
+            tr("Security holes will not be closed automatically while this is off."), card
+        )
+        self._security_warn.setObjectName("Warning")
+        self._security_warn.setWordWrap(True)
+        card.layout.addWidget(self._security_warn)
+        self._apps: list[str] = []
+
         self._snapshot = QCheckBox(
             tr("Take a quick system backup (Timeshift) before installing"), card
         )
@@ -323,7 +370,14 @@ class _AdvancedView(QWidget):
         self._save.setProperty("primary", True)
         self._save.setEnabled(False)
         self._save.clicked.connect(self._on_save)
-        card.layout.addWidget(self._save, 0, Qt.AlignmentFlag.AlignLeft)
+        self._discard = QPushButton(tr("Discard"), card)
+        self._discard.setEnabled(False)
+        self._discard.clicked.connect(lambda: self._summary and self.set_data(self._summary))
+        save_row = QHBoxLayout()
+        save_row.addWidget(self._save)
+        save_row.addWidget(self._discard)
+        save_row.addStretch(1)
+        card.layout.addLayout(save_row)
         self._enabled.toggled.connect(self._changed)
         self._snapshot.toggled.connect(self._changed)
         layout.addWidget(card)
@@ -342,17 +396,25 @@ class _AdvancedView(QWidget):
         outer.setContentsMargins(0, 0, 0, 0)
         outer.addWidget(_scroll(content, self))
         self._config = autoupdate.AutoUpdateConfig()
+        self._summary: _Summary | None = None
 
     def set_data(self, summary: _Summary) -> None:
+        self._summary = summary
         self._config = summary.config
+        cfg = summary.config
         for box, value in (
-            (self._enabled, summary.config.enabled),
-            (self._snapshot, summary.config.snapshot),
+            (self._enabled, cfg.enabled),
+            (self._snapshot, cfg.snapshot),
+            (self._security, cfg.always_security),
+            *((radio, key == cfg.selection) for key, radio in self._modes.items()),
         ):
             box.blockSignals(True)
             box.setChecked(value)
             box.blockSignals(False)
+        self._apps = list(cfg.apps)
+        self._sync_selection()
         self._save.setEnabled(False)
+        self._discard.setEnabled(False)
         from shutil import which
 
         has_timeshift = which("timeshift") is not None
@@ -397,18 +459,54 @@ class _AdvancedView(QWidget):
             text = tr("{when}: the update failed.").format(when=when)
             if state.error:
                 text += "\n" + state.error.strip().splitlines()[-1]
+        if state.held:
+            text += "\n" + tr("{n} update(s) held back by your app choice.").format(
+                n=len(state.held)
+            )
         if state.snapshot:
             text += "\n" + tr("Backup taken: {name}").format(name=state.snapshot)
         return text
 
-    def _changed(self) -> None:
-        self._save.setEnabled(
-            (self._enabled.isChecked(), self._snapshot.isChecked())
-            != (self._config.enabled, self._config.snapshot)
+    def _selection(self) -> tuple[str, list[str], bool]:
+        mode = next((k for k, r in self._modes.items() if r.isChecked()), "all")
+        return mode, self._apps, self._security.isChecked()
+
+    def _sync_selection(self) -> None:
+        mode, apps, security = self._selection()
+        self._choose.setEnabled(mode != "all")
+        self._apps_label.setEnabled(mode != "all")
+        self._apps_label.setText(
+            tr("{n} app(s) chosen").format(n=len(apps)) if apps else tr("No apps chosen")
         )
+        self._security.setVisible(mode == "only")
+        self._security_warn.setVisible(mode == "only" and not security)
+
+    def _choose_apps(self) -> None:
+        from linwas.ui.dialogs.autoupdate_apps import AutoUpdateAppsDialog
+
+        dialog = AutoUpdateAppsDialog(self._apps, self)
+        if dialog.exec():
+            self._apps = dialog.selected()
+            self._changed()
+
+    def _changed(self) -> None:
+        self._sync_selection()
+        cfg = self._config
+        dirty = (self._enabled.isChecked(), self._snapshot.isChecked(), *self._selection()) != (
+            cfg.enabled,
+            cfg.snapshot,
+            cfg.selection,
+            cfg.apps,
+            cfg.always_security,
+        )
+        self._save.setEnabled(dirty)
+        self._discard.setEnabled(dirty)
 
     def _on_save(self) -> None:
-        self.configure.emit(self._enabled.isChecked(), self._snapshot.isChecked(), -1)
+        mode, apps, security = self._selection()
+        self.configure.emit(
+            self._enabled.isChecked(), self._snapshot.isChecked(), (mode, list(apps), security)
+        )
 
 
 # --- Sayfa ---
@@ -439,7 +537,7 @@ class UpdateCenterPage(BasePage):
             sub.ai_help_requested.connect(self.ai_help_requested)
         self._history = _HistoryView()
         self._advanced = _AdvancedView()
-        self._advanced.configure.connect(self._configure)
+        self._advanced.configure.connect(self._save_advanced)
         self._views = {
             "system": self._system,
             "drivers": self._drivers,
@@ -525,6 +623,29 @@ class UpdateCenterPage(BasePage):
         self._reboot_card.hide()
         outer.addWidget(self._reboot_card)
 
+        # Açılış alanı dolu: çekirdek güncellemesi yarıda kalır
+        self._boot_card = Card(content)
+        brow = QHBoxLayout()
+        bic = QLabel(self._boot_card)
+        icons.bind(bic, "info", "warning", 22)
+        brow.addWidget(bic)
+        boot_lbl = QLabel(
+            tr(
+                "A new kernel is waiting, but the boot area is too full for it. The update would "
+                "fail halfway. Free some space first."
+            ),
+            self._boot_card,
+        )
+        boot_lbl.setWordWrap(True)
+        brow.addWidget(boot_lbl, 1)
+        boot_btn = QPushButton(tr("Free up the boot area"), self._boot_card)
+        boot_btn.setProperty("primary", True)
+        boot_btn.clicked.connect(lambda: self.page_requested.emit("cleanup"))
+        brow.addWidget(boot_btn)
+        self._boot_card.layout.addLayout(brow)
+        self._boot_card.hide()
+        outer.addWidget(self._boot_card)
+
         # Kutucuklar: bekleyen sayıları büyük gösterir
         tiles = QHBoxLayout()
         tiles.setSpacing(12)
@@ -532,7 +653,7 @@ class UpdateCenterPage(BasePage):
         for section, icon, text in (
             ("system", "updates", tr("System")),
             ("drivers", "drivers", tr("Drivers")),
-            ("firmware", "hardware", tr("Firmware")),
+            ("firmware", "cpu", tr("Firmware")),  # "hardware" yazıcı simgesi
         ):
             tile = _Tile(icon, text, content)
             tile.clicked.connect(lambda s=section: self.open_section(s))
@@ -586,6 +707,16 @@ class UpdateCenterPage(BasePage):
         arow.addWidget(settings_btn)
         arow.addStretch(1)
         auto.layout.addLayout(arow)
+        lrow = QHBoxLayout()
+        lrow.addWidget(QLabel(tr("Download speed limit"), auto))
+        self._dl_limit = QComboBox(auto)
+        self._dl_limit.addItem(tr("No limit"), 0)
+        for mb in (1, 5, 10):
+            self._dl_limit.addItem(f"{mb} MB/s", mb * 1024)
+        self._dl_limit.activated.connect(self._on_dl_limit)
+        lrow.addWidget(self._dl_limit)
+        lrow.addStretch(1)
+        auto.layout.addLayout(lrow)
         bottom.addWidget(auto, 2)
         outer.addLayout(bottom)
 
@@ -647,6 +778,7 @@ class UpdateCenterPage(BasePage):
         self._install_btn.setVisible(bool(s.updates))
 
         self._reboot_card.setVisible(s.reboot or s.scheduled is not None)
+        self._boot_card.setVisible(s.boot_full)
         if s.scheduled:
             self._reboot_lbl.setText(
                 tr("The computer will restart at {time}.").format(time=_local(s.scheduled))
@@ -673,8 +805,13 @@ class UpdateCenterPage(BasePage):
             state = tr("Paused until {date}").format(date=_local(paused))
         else:
             state = tr("On") if on else tr("Off")
+        if s.config.selection == "except" and s.config.apps:
+            state += " · " + tr("{n} app(s) excluded").format(n=len(s.config.apps))
+        elif s.config.selection == "only":
+            state += " · " + tr("only {n} chosen app(s)").format(n=len(s.config.apps))
         self._auto_state.setText(state)
         self._auto_detail.setText(_AdvancedView._state_text(s.state))
+        self._dl_limit.setCurrentIndex(max(0, self._dl_limit.findData(s.config.dl_limit_kb)))
         self._pause_btn.setText(tr("Resume") if paused else tr("Pause"))
         self._pause_btn.setMenu(None if paused else self._pause_menu)
         self._pause_btn.setEnabled(on or bool(paused))
@@ -724,17 +861,69 @@ class UpdateCenterPage(BasePage):
         )
 
     def _install_all(self) -> None:
+        # Çekirdek (yamalar dahil) yalnızca onayla kurulur; varsayılan yanıt "Hayır"
+        kernel = False
+        if self._summary.boot_full:
+            answer = QMessageBox.warning(
+                self,
+                tr("The boot area is full"),
+                tr(
+                    "A new kernel is among the updates, but there isn't enough room for it in the "
+                    "boot area. The other updates can be installed now and the kernel will wait. "
+                    "Free some space first?"
+                ),
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Ignore,
+                QMessageBox.StandardButton.Yes,
+            )
+            if answer == QMessageBox.StandardButton.Yes:
+                self.page_requested.emit("cleanup")
+                return
+        elif self._summary.kernel_update:
+            answer = QMessageBox.question(
+                self,
+                tr("New kernel"),
+                tr(
+                    "A new kernel is among the updates. It takes effect after a restart and needs "
+                    "room in the boot area. Install it too?\n\nIf you choose No, the other "
+                    "updates are installed and the kernel waits."
+                ),
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                QMessageBox.StandardButton.No,
+            )
+            kernel = answer == QMessageBox.StandardButton.Yes
         self.task_run_now.emit(
             Task(
                 label=tr("Install updates"),
                 steps=[
                     TaskStep(op_id="package.update_index", params={}),
-                    TaskStep(op_id="package.update_all", params={}),
+                    TaskStep(
+                        op_id="package.update_all", params={"kernel": "true" if kernel else "false"}
+                    ),
                 ],
             )
         )
 
-    def _configure(self, enabled: bool, snapshot: bool, pause_weeks: int) -> None:
+    def _save_advanced(self, enabled: bool, snapshot: bool, selection: tuple) -> None:
+        self._configure(enabled, snapshot, -1, selection=selection)
+
+    def _configure(
+        self,
+        enabled: bool,
+        snapshot: bool,
+        pause_weeks: int,
+        dl_limit_kb: int | None = None,
+        selection: tuple[str, list[str], bool] | None = None,
+    ) -> None:
+        if dl_limit_kb is None:
+            dl_limit_kb = self._summary.config.dl_limit_kb
+        extra = {}
+        if selection:  # verilmezse root işlemi seçimi olduğu gibi bırakır
+            mode, apps, security = selection
+            extra = {
+                "selection": mode,
+                "apps": ",".join(apps),
+                "always_security": "true" if security else "false",
+            }
         self.task_run_now.emit(
             Task(
                 label=tr("Change automatic update settings"),
@@ -745,11 +934,17 @@ class UpdateCenterPage(BasePage):
                             "enabled": "true" if enabled else "false",
                             "snapshot": "true" if snapshot else "false",
                             "pause_weeks": str(pause_weeks),
+                            "dl_limit_kb": str(dl_limit_kb),
+                            **extra,
                         },
                     )
                 ],
             )
         )
+
+    def _on_dl_limit(self) -> None:
+        cfg = self._summary.config
+        self._configure(cfg.enabled, cfg.snapshot, -1, self._dl_limit.currentData())
 
     def _on_pause_clicked(self) -> None:
         if autoupdate.paused_until(self._summary.config):
@@ -773,17 +968,8 @@ class UpdateCenterPage(BasePage):
 
     def _schedule_restart(self) -> None:
         time = self._reboot_time.time().toString("HH:mm")
-        self.task_run_now.emit(
-            Task(
-                label=tr("Restart at {time}").format(time=time),
-                steps=[TaskStep(op_id="power.schedule_reboot", params={"time": time})],
-            )
-        )
+        # Uyarı zamanlayıcıları da kurulur: Linwas kapalıyken de 10 ve 2 dk kala ekranda uyarır
+        self.task_run_now.emit(reboot_warning.schedule_task(time))
 
     def _cancel_restart(self) -> None:
-        self.task_run_now.emit(
-            Task(
-                label=tr("Cancel the planned restart"),
-                steps=[TaskStep(op_id="power.cancel_reboot", params={})],
-            )
-        )
+        self.task_run_now.emit(reboot_warning.cancel_task())

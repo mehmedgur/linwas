@@ -25,11 +25,11 @@
     </message>
     <message>
         <source>In the background Linwas keeps checking for updates and problems and notifies you. Quitting stops it until you open it again.</source>
-        <translation>Arka planda Linwas güncellemeleri ve sorunları denetlemeyi sürdürür ve size bildirir. Tamamen kapatırsanız yeniden açana dek durur.</translation>
+        <translation>Arka planda Linwas güncellemeleri ve sorunları denetlemeyi sürdürür ve sana bildirir. Tamamen kapatırsan yeniden açana dek durur.</translation>
     </message>
     <message>
         <source>It will notify you about updates and problems. Open it again from the application menu, or quit it in Settings › General.</source>
-        <translation>Güncellemeler ve sorunlar için size bildirim gönderecek. Uygulama menüsünden yeniden açabilir ya da Ayarlar › Genel'den tamamen kapatabilirsiniz.</translation>
+        <translation>Güncellemeler ve sorunlar için sana bildirim gönderecek. Uygulama menüsünden yeniden açabilir ya da Ayarlar › Genel'den tamamen kapatabilirsin.</translation>
     </message>
     <message>
         <source>Keep Linwas running in the background, or quit it completely?</source>
@@ -69,7 +69,7 @@
     </message>
     <message>
         <source>Security updates for this system have ended. We recommend upgrading.</source>
-        <translation>Bu sistem için güvenlik güncellemeleri sona erdi. Yükseltmenizi öneririz.</translation>
+        <translation>Bu sistem için güvenlik güncellemeleri sona erdi. Yükseltmeni öneririz.</translation>
     </message>
     <message>
         <source>Send</source>
@@ -103,7 +103,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>This is how Linwas tells you about updates and problems.</source>
-        <translation>Linwas güncellemeleri ve sorunları size böyle bildirir.</translation>
+        <translation>Linwas güncellemeleri ve sorunları sana böyle bildirir.</translation>
     </message>
     <message>
         <source>This system is in the Debian/Ubuntu family but has not been tested.</source>
@@ -222,7 +222,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>Press Enter to look up a Windows term</source>
-        <translation>Bir Windows terimini aramak için Enter'a basın</translation>
+        <translation>Bir Windows terimini aramak için Enter'a bas</translation>
     </message>
     <message>
         <source>Update center</source>
@@ -340,7 +340,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>Bring files and settings from Windows or another Linux</source>
-        <translation>Windows'tan ya da başka bir Linux'tan dosya ve ayarları getirin</translation>
+        <translation>Windows'tan ya da başka bir Linux'tan dosya ve ayarları getir</translation>
     </message>
     <message>
         <source>Updates</source>
@@ -396,11 +396,11 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>Check</source>
-        <translation>Göz atın</translation>
+        <translation>Göz at</translation>
     </message>
     <message>
         <source>Needs attention</source>
-        <translation>İlgilenin</translation>
+        <translation>İlgilen</translation>
     </message>
     <message>
         <source>Open</source>
@@ -448,7 +448,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>Checking what needs your attention…</source>
-        <translation>İlgilenmeniz gereken bir şey var mı bakılıyor…</translation>
+        <translation>İlgilenmen gereken bir şey var mı bakılıyor…</translation>
     </message>
     <message>
         <source>Connected to %1</source>
@@ -456,7 +456,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>Copy personal files to an external drive (not a system restore point)</source>
-        <translation>Kişisel dosyaları harici diske kopyalayın (sistem geri yükleme noktası değildir)</translation>
+        <translation>Kişisel dosyaları harici diske kopyala (sistem geri yükleme noktası değildir)</translation>
     </message>
     <message>
         <source>Could not be read</source>
@@ -480,7 +480,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>Install updates</source>
-        <translation>Güncellemeleri kurun</translation>
+        <translation>Güncellemeleri kur</translation>
     </message>
     <message>
         <source>Network status could not be read</source>
@@ -500,11 +500,11 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>Nothing needs your attention right now.</source>
-        <translation>Şu an ilgilenmeniz gereken bir şey yok.</translation>
+        <translation>Şu an ilgilenmen gereken bir şey yok.</translation>
     </message>
     <message>
         <source>Protect the battery</source>
-        <translation>Pili koruyun</translation>
+        <translation>Pili koru</translation>
     </message>
     <message>
         <source>Set up</source>
@@ -512,7 +512,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>Set up system restore</source>
-        <translation>Sistem geri yüklemeyi kurun</translation>
+        <translation>Sistem geri yüklemeyi kur</translation>
     </message>
     <message>
         <source>Suggestions</source>
@@ -663,7 +663,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>Ask a question…</source>
-        <translation>Soru sorun…</translation>
+        <translation>Soru sor…</translation>
     </message>
     <message>
         <source>Add my system info</source>
@@ -675,7 +675,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>You</source>
-        <translation>Siz</translation>
+        <translation>Sen</translation>
     </message>
     <message>
         <source>AI</source>
@@ -695,15 +695,15 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>The API key is wrong or has been deleted. Check it with ⚙.</source>
-        <translation>API anahtarı yanlış ya da silinmiş. ⚙ ile kontrol edin.</translation>
+        <translation>API anahtarı yanlış ya da silinmiş. ⚙ ile kontrol et.</translation>
     </message>
     <message>
         <source>The provider has a server problem. Try again in a few minutes.</source>
-        <translation>Sağlayıcının sunucusunda sorun var. Birkaç dakika sonra tekrar deneyin.</translation>
+        <translation>Sağlayıcının sunucusunda sorun var. Birkaç dakika sonra tekrar dene.</translation>
     </message>
     <message>
         <source>The provider is overloaded right now. Try again in a few minutes.</source>
-        <translation>Sağlayıcı şu anda çok yoğun. Birkaç dakika sonra tekrar deneyin.</translation>
+        <translation>Sağlayıcı şu anda çok yoğun. Birkaç dakika sonra tekrar dene.</translation>
     </message>
     <message>
         <source>The request was not accepted by the provider.</source>
@@ -715,11 +715,11 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>Too many requests or your quota is used up. Wait a bit or choose another provider.</source>
-        <translation>Çok fazla istek gönderildi ya da kotanız doldu. Biraz bekleyin veya başka bir sağlayıcı seçin.</translation>
+        <translation>Çok fazla istek gönderildi ya da kotan doldu. Biraz bekle veya başka bir sağlayıcı seç.</translation>
     </message>
     <message>
         <source>Your account with this provider has run out of balance. Top up your balance on the provider's website, or choose another provider.</source>
-        <translation>Bu sağlayıcıdaki hesabınızın bakiyesi bitmiş. Sağlayıcının web sitesinden bakiye yükleyin ya da başka bir sağlayıcı seçin.</translation>
+        <translation>Bu sağlayıcıdaki hesabının bakiyesi bitmiş. Sağlayıcının web sitesinden bakiye yükle ya da başka bir sağlayıcı seç.</translation>
     </message>
     <message>
         <source>(model list unavailable)</source>
@@ -727,7 +727,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>You can switch models during a chat; the conversation continues.</source>
-        <translation>Sohbet sırasında model değiştirebilirsiniz; sohbet kaldığı yerden devam eder.</translation>
+        <translation>Sohbet sırasında model değiştirebilirsin; sohbet kaldığı yerden devam eder.</translation>
     </message>
     <message>
         <source>Collapse the assistant</source>
@@ -798,7 +798,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>Your system is up to date</source>
-        <translation>Sisteminiz güncel</translation>
+        <translation>Sistemin güncel</translation>
     </message>
     <message>
         <source>{n} update(s) available</source>
@@ -857,7 +857,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     <name>DriversPage</name>
     <message>
         <source>All your hardware is working</source>
-        <translation>Bütün donanımınız çalışıyor</translation>
+        <translation>Bütün donanımın çalışıyor</translation>
     </message>
     <message>
         <source>Ask the assistant</source>
@@ -865,7 +865,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>At startup choose “Advanced options” in the boot menu and start an older kernel or recovery mode. When Linwas opens, press “Return to the previous driver”. You can also restore the Timeshift backup taken before the change.</source>
-        <translation>Açılışta önyükleme menüsünden “Gelişmiş seçenekler”i seçip eski bir çekirdeği ya da kurtarma kipini başlatın. Linwas açılınca “Önceki sürücüye dön”e basın. Değişiklikten önce alınan Timeshift yedeğini de geri yükleyebilirsiniz.</translation>
+        <translation>Açılışta önyükleme menüsünden “Gelişmiş seçenekler”i seçip eski bir çekirdeği ya da kurtarma kipini başlat. Linwas açılınca “Önceki sürücüye dön”e bas. Değişiklikten önce alınan Timeshift yedeğini de geri yükleyebilirsin.</translation>
     </message>
     <message>
         <source>Available module</source>
@@ -897,11 +897,11 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>Checks that installed drivers are really working: loaded, built for the running kernel, drawing your desktop and not missing firmware.</source>
-        <translation>Kurulu sürücülerin gerçekten çalışıp çalışmadığını denetler: yüklenmiş mi, çalışan çekirdek için hazırlanmış mı, masaüstünüzü çiziyor mu, eksik firmware var mı.</translation>
+        <translation>Kurulu sürücülerin gerçekten çalışıp çalışmadığını denetler: yüklenmiş mi, çalışan çekirdek için hazırlanmış mı, masaüstünü çiziyor mu, eksik firmware var mı.</translation>
     </message>
     <message>
         <source>Choose another driver version or the open-source driver.</source>
-        <translation>Başka bir sürücü sürümü ya da açık kaynak sürücüyü seçin.</translation>
+        <translation>Başka bir sürücü sürümü ya da açık kaynak sürücüyü seç.</translation>
     </message>
     <message>
         <source>Details</source>
@@ -957,7 +957,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>If a very new device (Wi-Fi, graphics, touchpad…) does not work, {what} may support it. You are using kernel {running}.</source>
-        <translation>Çok yeni bir aygıt (Wi-Fi, ekran kartı, dokunmatik yüzey…) çalışmıyorsa {what} onu destekleyebilir. Kullandığınız çekirdek: {running}.</translation>
+        <translation>Çok yeni bir aygıt (Wi-Fi, ekran kartı, dokunmatik yüzey…) çalışmıyorsa {what} onu destekleyebilir. Kullandığın çekirdek: {running}.</translation>
     </message>
     <message>
         <source>Install</source>
@@ -969,7 +969,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>Install it only if something does not work. A full system backup is taken first; the old kernel stays and can be chosen at startup. A restart is required.</source>
-        <translation>Yalnızca bir şey çalışmıyorsa kurun. Önce tam sistem yedeği alınır; eski çekirdek kalır ve açılışta seçilebilir. Yeniden başlatma gerekir.</translation>
+        <translation>Yalnızca bir şey çalışmıyorsa kur. Önce tam sistem yedeği alınır; eski çekirdek kalır ve açılışta seçilebilir. Yeniden başlatma gerekir.</translation>
     </message>
     <message>
         <source>Install the newer kernel</source>
@@ -989,7 +989,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>Linwas scans your hardware and suggests drivers and firmware updates.</source>
-        <translation>Linwas donanımınızı tarar ve sürücü ile firmware güncellemelerini önerir.</translation>
+        <translation>Linwas donanımını tarar ve sürücü ile firmware güncellemelerini önerir.</translation>
     </message>
     <message>
         <source>Missing firmware: {driver}</source>
@@ -1081,7 +1081,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>Register the driver signing key and restart the computer.</source>
-        <translation>Sürücü imza anahtarını kaydedip bilgisayarı yeniden başlatın.</translation>
+        <translation>Sürücü imza anahtarını kaydedip bilgisayarı yeniden başlat.</translation>
     </message>
     <message>
         <source>Register the key</source>
@@ -1093,11 +1093,11 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>Restart once. If it stays, choose the resolution under Display &amp; Scaling.</source>
-        <translation>Bir kez yeniden başlatın. Düzelmezse Ekran ve ölçekleme sayfasından çözünürlüğü seçin.</translation>
+        <translation>Bir kez yeniden başlat. Düzelmezse Ekran ve ölçekleme sayfasından çözünürlüğü seç.</translation>
     </message>
     <message>
         <source>Restart the computer; firmware is loaded only at startup.</source>
-        <translation>Bilgisayarı yeniden başlatın; firmware yalnızca açılışta yüklenir.</translation>
+        <translation>Bilgisayarı yeniden başlat; firmware yalnızca açılışta yüklenir.</translation>
     </message>
     <message>
         <source>Return to the previous driver</source>
@@ -1105,7 +1105,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>Save your work first. Restart the computer now?</source>
-        <translation>Önce açık işlerinizi kaydedin. Bilgisayar şimdi yeniden başlatılsın mı?</translation>
+        <translation>Önce açık işlerini kaydet. Bilgisayar şimdi yeniden başlatılsın mı?</translation>
     </message>
     <message>
         <source>Scan again</source>
@@ -1129,7 +1129,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>Secure Boot is on, so drivers such as NVIDIA load only after their signing key is registered. Linwas gives you a one-time password; type it on the blue screen that appears at the next restart.</source>
-        <translation>Secure Boot açık; bu yüzden NVIDIA gibi sürücüler ancak imza anahtarları kaydedildikten sonra yüklenir. Linwas size tek kullanımlık bir şifre verir; bir sonraki yeniden başlatmada çıkan mavi ekranda bu şifreyi yazın.</translation>
+        <translation>Secure Boot açık; bu yüzden NVIDIA gibi sürücüler ancak imza anahtarları kaydedildikten sonra yüklenir. Linwas sana tek kullanımlık bir şifre verir; bir sonraki yeniden başlatmada çıkan mavi ekranda bu şifreyi yaz.</translation>
     </message>
     <message>
         <source>Secure Boot: the driver signing key is not registered</source>
@@ -1161,7 +1161,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>The NVIDIA driver is installed but the computer has not been restarted since. Restart to switch to it.</source>
-        <translation>NVIDIA sürücüsü kurulu ama bilgisayar o zamandan beri yeniden başlatılmadı. Geçmek için yeniden başlatın.</translation>
+        <translation>NVIDIA sürücüsü kurulu ama bilgisayar o zamandan beri yeniden başlatılmadı. Geçmek için yeniden başlat.</translation>
     </message>
     <message>
         <source>The NVIDIA driver is working</source>
@@ -1181,7 +1181,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>The key was probably not registered on the blue screen. Use “Register the key” above and restart.</source>
-        <translation>Anahtar büyük olasılıkla mavi ekranda kaydedilmedi. Yukarıdaki “Anahtarı kaydet”i kullanıp yeniden başlatın.</translation>
+        <translation>Anahtar büyük olasılıkla mavi ekranda kaydedilmedi. Yukarıdaki “Anahtarı kaydet”i kullanıp yeniden başlat.</translation>
     </message>
     <message>
         <source>The open-source driver is still in use</source>
@@ -1189,11 +1189,11 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>This device needs firmware ({files}) that Linwas could not find in your software sources.</source>
-        <translation>Bu aygıtın ihtiyaç duyduğu firmware ({files}) yazılım kaynaklarınızda bulunamadı.</translation>
+        <translation>Bu aygıtın ihtiyaç duyduğu firmware ({files}) yazılım kaynaklarında bulunamadı.</translation>
     </message>
     <message>
         <source>This device needs firmware that is not installed ({files}). Linwas can install it from the {package} package; restart afterwards.</source>
-        <translation>Bu aygıtın ihtiyaç duyduğu firmware kurulu değil ({files}). Linwas bunu {package} paketinden kurabilir; ardından yeniden başlatın.</translation>
+        <translation>Bu aygıtın ihtiyaç duyduğu firmware kurulu değil ({files}). Linwas bunu {package} paketinden kurabilir; ardından yeniden başlat.</translation>
     </message>
     <message>
         <source>Ubuntu's hardware enablement (HWE) kernel</source>
@@ -1217,7 +1217,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>Version {loaded} is running but {installed} is installed. Restart so the new version is used.</source>
-        <translation>Çalışan sürüm {loaded}, kurulu sürüm {installed}. Yeni sürümün kullanılması için yeniden başlatın.</translation>
+        <translation>Çalışan sürüm {loaded}, kurulu sürüm {installed}. Yeni sürümün kullanılması için yeniden başlat.</translation>
     </message>
     <message>
         <source>Version {version} is installed but not loaded. A restart usually fixes this.</source>
@@ -1249,7 +1249,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>Your desktop is drawn by: {renderer}.</source>
-        <translation>Masaüstünüzü çizen: {renderer}.</translation>
+        <translation>Masaüstünü çizen: {renderer}.</translation>
     </message>
     <message>
         <source>installed</source>
@@ -1288,7 +1288,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     <name>SoftwarePage</name>
     <message>
         <source>Choose a Windows program</source>
-        <translation>Windows programı seçin</translation>
+        <translation>Windows programı seç</translation>
     </message>
     <message>
         <source>Install Wine</source>
@@ -1339,12 +1339,12 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
         <translation>Kurulu</translation>
     </message>
     <message>
-        <source>No results for &quot;{q}&quot;</source>
-        <translation>&quot;{q}&quot; için sonuç bulunamadı</translation>
+        <source>No results for "{q}"</source>
+        <translation>"{q}" için sonuç bulunamadı</translation>
     </message>
     <message>
-        <source>{n} result(s) for &quot;{q}&quot;</source>
-        <translation>&quot;{q}&quot; için {n} sonuç</translation>
+        <source>{n} result(s) for "{q}"</source>
+        <translation>"{q}" için {n} sonuç</translation>
     </message>
     <message>
         <source>Install {pkg}</source>
@@ -1368,7 +1368,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>Looking for {win}? Try these Linux alternatives:</source>
-        <translation>{win} mi arıyorsunuz? Bu Linux alternatiflerini deneyin:</translation>
+        <translation>{win} mi arıyorsun? Bu Linux alternatiflerini dene:</translation>
     </message>
     <message>
         <source>Installed programs</source>
@@ -1404,11 +1404,11 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
     </message>
     <message>
         <source>Choose a .deb file</source>
-        <translation>.deb dosyası seçin</translation>
+        <translation>.deb dosyası seç</translation>
     </message>
     <message>
         <source>Choose where to install from</source>
-        <translation>Nereden kurulacağını seçin</translation>
+        <translation>Nereden kurulacağını seç</translation>
     </message>
     <message>
         <source>Debian packages (*.deb)</source>
@@ -1434,7 +1434,7 @@ Ne ters gitti ve nasıl düzeltebilirim?</translation>
         <source>System packages (APT{apt}): updated together with your system, use less space, well tested with your system.
 
 Flatpak (Flathub{fp}): usually a newer version, runs isolated from the system, uses more disk space.</source>
-        <translation>Sistem paketi (APT{apt}): sisteminizle birlikte güncellenir, daha az yer kaplar, sisteminizle iyi denenmiştir.
+        <translation>Sistem paketi (APT{apt}): sisteminle birlikte güncellenir, daha az yer kaplar, sisteminle iyi denenmiştir.
 
 Flatpak (Flathub{fp}): genellikle daha yeni sürümdür, sistemden yalıtılmış çalışır, daha çok disk alanı kaplar.</translation>
     </message>
@@ -1468,12 +1468,12 @@ Flatpak (Flathub{fp}): genellikle daha yeni sürümdür, sistemden yalıtılmı�
     <message>
         <source>Linwas will scan your drives for a Windows installation.
 Make sure your Windows drive is mounted.</source>
-        <translation>Linwas sürücülerinizi Windows kurulumu için tarayacak.
-Windows sürücünüzün bağlı olduğundan emin olun.</translation>
+        <translation>Linwas sürücülerini Windows kurulumu için tarayacak.
+Windows sürücünün bağlı olduğundan emin ol.</translation>
     </message>
     <message>
         <source>Click Scan to start…</source>
-        <translation>Başlamak için Tara'ya tıklayın…</translation>
+        <translation>Başlamak için Tara'ya tıkla…</translation>
     </message>
     <message>
         <source>Scan for Windows</source>
@@ -1481,11 +1481,11 @@ Windows sürücünüzün bağlı olduğundan emin olun.</translation>
     </message>
     <message>
         <source>⚠ If your Windows drive uses BitLocker encryption, it must be unlocked first.</source>
-        <translation>⚠ Windows sürücünüz BitLocker ile şifreliyse önce kilidini açmanız gerekir.</translation>
+        <translation>⚠ Windows sürücün BitLocker ile şifreliyse önce kilidini açman gerekir.</translation>
     </message>
     <message>
         <source>⚠ Fast Startup is enabled on this Windows installation. Disable it in Windows (Power settings → Turn on fast startup → OFF) and restart Windows normally before importing.</source>
-        <translation>⚠ Bu Windows kurulumunda Hızlı Başlatma etkin. Windows'ta kapatın (Güç ayarları → Hızlı başlatmayı aç → KAPALI) ve normal yeniden başlatma yapın.</translation>
+        <translation>⚠ Bu Windows kurulumunda Hızlı Başlatma etkin. Windows'ta kapat (Güç ayarları → Hızlı başlatmayı aç → KAPALI) ve normal yeniden başlatma yap.</translation>
     </message>
     <message>
         <source>Scanning…</source>
@@ -1497,7 +1497,7 @@ Windows sürücünüzün bağlı olduğundan emin olun.</translation>
     </message>
     <message>
         <source>{n} Windows user(s) found — select one:</source>
-        <translation>{n} Windows kullanıcısı bulundu — birini seçin:</translation>
+        <translation>{n} Windows kullanıcısı bulundu — birini seç:</translation>
     </message>
     <message>
         <source>Scan failed: {error}</source>
@@ -1581,7 +1581,7 @@ Windows sürücünüzün bağlı olduğundan emin olun.</translation>
     </message>
     <message>
         <source>On this desktop, set these in the system settings.</source>
-        <translation>Bu masaüstünde bunları sistem ayarlarından yapın.</translation>
+        <translation>Bu masaüstünde bunları sistem ayarlarından yap.</translation>
     </message>
     <message>
         <source>Passwords, Wi-Fi and Outlook guides…</source>
@@ -1589,7 +1589,7 @@ Windows sürücünüzün bağlı olduğundan emin olun.</translation>
     </message>
     <message>
         <source>Printers used on Windows: {names}. Add them in Hardware &amp; Printers.</source>
-        <translation>Windows'ta kullanılan yazıcılar: {names}. Bunları Donanım ve Yazıcılar sayfasından ekleyin.</translation>
+        <translation>Windows'ta kullanılan yazıcılar: {names}. Bunları Donanım ve Yazıcılar sayfasından ekle.</translation>
     </message>
     <message>
         <source>To read keyboard layout, theme, mouse and region settings from Windows, Linwas needs the “libhivex-bin” package.</source>
@@ -1613,7 +1613,7 @@ Windows sürücünüzün bağlı olduğundan emin olun.</translation>
     </message>
     <message>
         <source>Bring your files and settings to this computer, or prepare them for a new one.</source>
-        <translation>Dosyalarınızı ve ayarlarınızı bu bilgisayara getirin ya da yeni bir bilgisayar için hazırlayın.</translation>
+        <translation>Dosyalarını ve ayarlarını bu bilgisayara getir ya da yeni bir bilgisayar için hazırla.</translation>
     </message>
     <message>
         <source>Create package</source>
@@ -1633,7 +1633,7 @@ Windows sürücünüzün bağlı olduğundan emin olun.</translation>
     </message>
     <message>
         <source>Pack files, program settings, desktop look and the program list for Ubuntu, Debian, Pardus or Mint.</source>
-        <translation>Dosyaları, program ayarlarını, masaüstü görünümünü ve program listesini Ubuntu, Debian, Pardus ya da Mint için paketleyin.</translation>
+        <translation>Dosyaları, program ayarlarını, masaüstü görünümünü ve program listesini Ubuntu, Debian, Pardus ya da Mint için paketle.</translation>
     </message>
     <message>
         <source>Start</source>
@@ -1671,20 +1671,12 @@ Windows sürücünüzün bağlı olduğundan emin olun.</translation>
         <translation>Bellek (MB)</translation>
     </message>
     <message>
-        <source>{n} processes — CPU: {cpu:.1f}%  RAM: {mem:.0f} MB</source>
-        <translation>{n} süreç — CPU: {cpu:.1f}%  RAM: {mem:.0f} MB</translation>
-    </message>
-    <message>
         <source>Force quit {name} (PID {pid})?</source>
         <translation>{name} (PID {pid}) zorla kapatılsın mı?</translation>
     </message>
     <message>
         <source>Error</source>
         <translation>Hata</translation>
-    </message>
-    <message>
-        <source>These apps start automatically when you log in. Disable any you don't need.</source>
-        <translation>Bu uygulamalar oturum açıldığında otomatik başlar. İhtiyaç duymayanları devre dışı bırakın.</translation>
     </message>
     <message>
         <source>Show info</source>
@@ -1699,16 +1691,24 @@ Windows sürücünüzün bağlı olduğundan emin olun.</translation>
         <translation>Sistem</translation>
     </message>
     <message>
+        <source>Name</source>
+        <translation>Ad</translation>
+    </message>
+    <message>
+        <source>{n} processes — CPU: {cpu:.1f}%  RAM: {mem:.0f} MB</source>
+        <translation>{n} süreç — CPU: {cpu:.1f}%  RAM: {mem:.0f} MB</translation>
+    </message>
+    <message>
+        <source>These apps start automatically when you log in. Disable any you don't need.</source>
+        <translation>Bu uygulamalar oturum açıldığında otomatik başlar. İhtiyaç duymayanları devre dışı bırakın.</translation>
+    </message>
+    <message>
         <source>Enabled</source>
         <translation>Etkin</translation>
     </message>
     <message>
         <source>Disabled</source>
         <translation>Devre dışı</translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <translation>Ad</translation>
     </message>
 </context>
 <context>
@@ -1727,7 +1727,7 @@ Windows sürücünüzün bağlı olduğundan emin olun.</translation>
     </message>
     <message>
         <source>Nothing to clean — your disk is already tidy!</source>
-        <translation>Temizlenecek bir şey yok — diskiniz zaten temiz!</translation>
+        <translation>Temizlenecek bir şey yok — diskin zaten temiz!</translation>
     </message>
     <message>
         <source>{n} item(s) found — {size} can be freed</source>
@@ -1792,7 +1792,7 @@ Timeshift şimdi kurulsun mu?</translation>
         <source>Timeshift is not installed. Full system backups are not available.
 You can install Timeshift from the Software page.</source>
         <translation>Timeshift kurulu değil. Tam sistem yedekleri kullanılamıyor.
-Timeshift'i Programlar sayfasından kurabilirsiniz.</translation>
+Timeshift'i Programlar sayfasından kurabilirsin.</translation>
     </message>
     <message>
         <source>Loading…</source>
@@ -2203,27 +2203,27 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>Everything looks fine: your connection works.</source>
-        <translation>Her şey yolunda görünüyor: bağlantınız çalışıyor.</translation>
+        <translation>Her şey yolunda görünüyor: bağlantın çalışıyor.</translation>
     </message>
     <message>
         <source>You are connected, but no network address was assigned. Disconnect and connect again; if it keeps happening, restart the router.</source>
-        <translation>Bağlısınız ama ağ adresi atanmamış. Bağlantıyı kesip yeniden bağlanın; sürerse router'ı yeniden başlatın.</translation>
+        <translation>Bağlısın ama ağ adresi atanmamış. Bağlantıyı kesip yeniden bağlan; sürerse router'ı yeniden başlat.</translation>
     </message>
     <message>
         <source>Your computer cannot reach the router. Move closer to it or restart the router.</source>
-        <translation>Bilgisayarınız router'a ulaşamıyor. Router'a yaklaşın ya da router'ı yeniden başlatın.</translation>
+        <translation>Bilgisayarın router'a ulaşamıyor. Router'a yaklaş ya da router'ı yeniden başlat.</translation>
     </message>
     <message>
         <source>The connection to the router is unstable. Move closer to the router, or use its 5 GHz network if it has one.</source>
-        <translation>Router'a bağlantı kararsız. Router'a yaklaşın ya da varsa 5 GHz ağını kullanın.</translation>
+        <translation>Router'a bağlantı kararsız. Router'a yaklaş ya da varsa 5 GHz ağını kullan.</translation>
     </message>
     <message>
         <source>The network wants you to sign in first. Open a web browser to sign in.</source>
-        <translation>Ağ önce oturum açmanızı istiyor. Oturum açmak için bir web tarayıcısı açın.</translation>
+        <translation>Ağ önce oturum açmanı istiyor. Oturum açmak için bir web tarayıcısı aç.</translation>
     </message>
     <message>
         <source>The router answers, but names cannot be looked up (a DNS problem). Wait a minute and try again, or restart the router.</source>
-        <translation>Router yanıt veriyor ama adlar çözümlenemiyor (DNS sorunu). Bir dakika bekleyip yeniden deneyin ya da router'ı yeniden başlatın.</translation>
+        <translation>Router yanıt veriyor ama adlar çözümlenemiyor (DNS sorunu). Bir dakika bekleyip yeniden dene ya da router'ı yeniden başlat.</translation>
     </message>
     <message>
         <source>The router answers, but the internet cannot be reached. The problem is probably with the internet provider or the router's own connection.</source>
@@ -2231,7 +2231,7 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>The connection works, but the router answers slowly. Move closer to the router.</source>
-        <translation>Bağlantı çalışıyor ama router yavaş yanıt veriyor. Router'a yaklaşın.</translation>
+        <translation>Bağlantı çalışıyor ama router yavaş yanıt veriyor. Router'a yaklaş.</translation>
     </message>
     <message>
         <source>Connection quality</source>
@@ -2259,11 +2259,11 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>Turn on measuring to see how your connection did over the last 24 hours.</source>
-        <translation>Bağlantınızın son 24 saatte nasıl olduğunu görmek için ölçümü açın.</translation>
+        <translation>Bağlantının son 24 saatte nasıl olduğunu görmek için ölçümü aç.</translation>
     </message>
     <message>
         <source>Connect to a Wi-Fi network first.</source>
-        <translation>Önce bir Wi-Fi ağına bağlanın.</translation>
+        <translation>Önce bir Wi-Fi ağına bağlan.</translation>
     </message>
     <message>
         <source>Testing…</source>
@@ -2299,7 +2299,7 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>Only weak networks were found. Move closer to the router or show them below.</source>
-        <translation>Yalnızca zayıf ağlar bulundu. Router'a yaklaşın ya da aşağıdan zayıf ağları gösterin.</translation>
+        <translation>Yalnızca zayıf ağlar bulundu. Router'a yaklaş ya da aşağıdan zayıf ağları göster.</translation>
     </message>
     <message>
         <source>Show {n} unnamed devices</source>
@@ -2351,7 +2351,7 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>The network asks you to sign in first.</source>
-        <translation>Ağ önce oturum açmanızı istiyor.</translation>
+        <translation>Ağ önce oturum açmanı istiyor.</translation>
     </message>
     <message>
         <source>Website names can be found.</source>
@@ -2415,7 +2415,7 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>Choose files to send to {name}</source>
-        <translation>{name} cihazına gönderilecek dosyaları seçin</translation>
+        <translation>{name} cihazına gönderilecek dosyaları seç</translation>
     </message>
     <message>
         <source>Computer name</source>
@@ -2423,7 +2423,7 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>Name other devices see (leave empty to use the default):</source>
-        <translation>Diğer cihazların göreceği ad (varsayılan için boş bırakın):</translation>
+        <translation>Diğer cihazların göreceği ad (varsayılan için boş bırak):</translation>
     </message>
     <message>
         <source>Send file</source>
@@ -2435,7 +2435,7 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>Sending files needs a Bluetooth file tool: “bluetooth-sendto” (GNOME Bluetooth) or “blueman-sendto” (Blueman). Install one of them and try again.</source>
-        <translation>Dosya göndermek için bir Bluetooth dosya aracı gerekir: “bluetooth-sendto” (GNOME Bluetooth) ya da “blueman-sendto” (Blueman). Birini kurup yeniden deneyin.</translation>
+        <translation>Dosya göndermek için bir Bluetooth dosya aracı gerekir: “bluetooth-sendto” (GNOME Bluetooth) ya da “blueman-sendto” (Blueman). Birini kurup yeniden dene.</translation>
     </message>
     <message>
         <source>The files could not be sent.</source>
@@ -2478,7 +2478,7 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>Installed only for your user account; Linwas can't remove it yet.</source>
-        <translation>Yalnızca sizin kullanıcı hesabınıza kurulmuş; Linwas bunu henüz kaldıramıyor.</translation>
+        <translation>Yalnızca senin kullanıcı hesabına kurulmuş; Linwas bunu henüz kaldıramıyor.</translation>
     </message>
     <message>
         <source>Loading installed programs…</source>
@@ -2573,11 +2573,11 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>Deletes the program's system-wide settings files. Personal settings in your home folder can't always be found reliably and stay where they are.</source>
-        <translation>Programın sistem genelindeki ayar dosyalarını siler. Ev klasörünüzdeki kişisel ayarlar her zaman güvenilir şekilde bulunamadığı için yerinde kalır.</translation>
+        <translation>Programın sistem genelindeki ayar dosyalarını siler. Ev klasöründeki kişisel ayarlar her zaman güvenilir şekilde bulunamadığı için yerinde kalır.</translation>
     </message>
     <message>
         <source>Deletes this program's data and settings in your home folder (~/.var/app). Your own documents are not touched.</source>
-        <translation>Programın ev klasörünüzdeki verilerini ve ayarlarını (~/.var/app) siler. Kendi belgelerinize dokunulmaz.</translation>
+        <translation>Programın ev klasöründeki verilerini ve ayarlarını (~/.var/app) siler. Kendi belgelerine dokunulmaz.</translation>
     </message>
     <message>
         <source>Linwas couldn't work out what would be removed.</source>
@@ -2609,7 +2609,7 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>Removing {name} would break your system</source>
-        <translation>{name} kaldırılırsa sisteminiz bozulur</translation>
+        <translation>{name} kaldırılırsa sistemin bozulur</translation>
     </message>
     <message>
         <source>Runtimes that no other program uses will also be removed.</source>
@@ -2617,7 +2617,7 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>The package manager would also remove programs that {parts} need. Linwas stopped this so your computer keeps working.</source>
-        <translation>Paket yöneticisi şunlar için gereken programları da kaldıracaktı: {parts}. Bilgisayarınız çalışmaya devam etsin diye Linwas bu işlemi durdurdu.</translation>
+        <translation>Paket yöneticisi şunlar için gereken programları da kaldıracaktı: {parts}. Bilgisayarın çalışmaya devam etsin diye Linwas bu işlemi durdurdu.</translation>
     </message>
     <message>
         <source>The program's data is always removed. Normally a copy is kept so it can be restored later; with this option no copy is kept.</source>
@@ -2629,7 +2629,7 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>This program came with your system. You can remove it, but other parts of the system may expect it to be there.</source>
-        <translation>Bu program sisteminizle birlikte gelmiş. Kaldırabilirsiniz, ancak sistemin başka parçaları onun kurulu olmasını bekleyebilir.</translation>
+        <translation>Bu program sisteminle birlikte gelmiş. Kaldırabilirsin, ancak sistemin başka parçaları onun kurulu olmasını bekleyebilir.</translation>
     </message>
     <message>
         <source>Update {name}</source>
@@ -2637,7 +2637,7 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>You can reinstall it with “Undo changes” afterwards.</source>
-        <translation>Sonradan “Değişiklikleri geri al” ile yeniden kurabilirsiniz.</translation>
+        <translation>Sonradan “Değişiklikleri geri al” ile yeniden kurabilirsin.</translation>
     </message>
     <message>
         <source>core parts of the operating system</source>
@@ -2676,7 +2676,7 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>Ask anything about your computer. Suggested actions are only added to the queue; nothing runs until you press Apply.</source>
-        <translation>Bilgisayarınızla ilgili her şeyi sorun. Önerilen işlemler yalnızca kuyruğa eklenir; siz Uygula'ya basmadan hiçbir şey çalışmaz.</translation>
+        <translation>Bilgisayarınla ilgili her şeyi sor. Önerilen işlemler yalnızca kuyruğa eklenir; sen Uygula'ya basmadan hiçbir şey çalışmaz.</translation>
     </message>
     <message>
         <source>(empty chat)</source>
@@ -2751,7 +2751,7 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>Press “Find scanners” to look for connected scanners.</source>
-        <translation>Bağlı tarayıcıları aramak için “Tarayıcıları bul” düğmesine basın.</translation>
+        <translation>Bağlı tarayıcıları aramak için “Tarayıcıları bul” düğmesine bas.</translation>
     </message>
     <message>
         <source>Printers</source>
@@ -2859,7 +2859,7 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>{n} device(s) have no driver. Press “Find drivers”.</source>
-        <translation>{n} aygıtın sürücüsü yok. “Sürücü bul”a basın.</translation>
+        <translation>{n} aygıtın sürücüsü yok. “Sürücü bul”a bas.</translation>
     </message>
     <message>
         <source>{n} devices found; all important devices have a driver.</source>
@@ -2895,7 +2895,7 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>Connect the printer with USB or to the same Wi-Fi; Linwas finds it. Then press “Add printer”.</source>
-        <translation>Yazıcıyı USB ile takın ya da aynı Wi-Fi'ye bağlayın; Linwas bulur. Sonra “Yazıcı ekle”ye basın.</translation>
+        <translation>Yazıcıyı USB ile tak ya da aynı Wi-Fi'ye bağla; Linwas bulur. Sonra “Yazıcı ekle”ye bas.</translation>
     </message>
     <message>
         <source>Connected with USB</source>
@@ -2927,7 +2927,7 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>Double-click a device to see its details.</source>
-        <translation>Ayrıntılarını görmek için aygıta çift tıklayın.</translation>
+        <translation>Ayrıntılarını görmek için aygıta çift tıkla.</translation>
     </message>
     <message>
         <source>Having trouble?</source>
@@ -2959,7 +2959,7 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>No scanner found. Make sure it is switched on and connected, then try installing scanner support.</source>
-        <translation>Tarayıcı bulunamadı. Açık ve bağlı olduğundan emin olun, sonra tarayıcı desteğini kurmayı deneyin.</translation>
+        <translation>Tarayıcı bulunamadı. Açık ve bağlı olduğundan emin ol, sonra tarayıcı desteğini kurmayı dene.</translation>
     </message>
     <message>
         <source>Open</source>
@@ -2979,11 +2979,11 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>Package %1 is in the repository. Press Install, then add the printer.</source>
-        <translation>%1 paketi depoda var. Kur'a basın, sonra yazıcıyı ekleyin.</translation>
+        <translation>%1 paketi depoda var. Kur'a bas, sonra yazıcıyı ekle.</translation>
     </message>
     <message>
         <source>Press Add to set it up.</source>
-        <translation>Kurmak için Ekle'ye basın.</translation>
+        <translation>Kurmak için Ekle'ye bas.</translation>
     </message>
     <message>
         <source>Print queue: %1</source>
@@ -3047,7 +3047,7 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>The test page could not be sent. Try “Printer troubleshooter”.</source>
-        <translation>Test sayfası gönderilemedi. “Yazıcı sorun gidericisi”ni deneyin.</translation>
+        <translation>Test sayfası gönderilemedi. “Yazıcı sorun gidericisi”ni dene.</translation>
     </message>
     <message>
         <source>The test page was sent to %1.</source>
@@ -3082,7 +3082,7 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>Copy your personal folders to an external disk or USB stick. Your files are copied as they are; nothing is deleted from your computer.</source>
-        <translation>Kişisel klasörlerinizi harici diske veya USB belleğe kopyalayın. Dosyalarınız olduğu gibi kopyalanır; bilgisayarınızdan hiçbir şey silinmez.</translation>
+        <translation>Kişisel klasörlerini harici diske veya USB belleğe kopyala. Dosyaların olduğu gibi kopyalanır; bilgisayarından hiçbir şey silinmez.</translation>
     </message>
     <message>
         <source>Looking for folders and disks…</source>
@@ -3094,11 +3094,11 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>No external disk found. Plug in a USB stick or disk, then press Refresh.</source>
-        <translation>Harici disk bulunamadı. Bir USB bellek veya disk takın, sonra Yenile'ye basın.</translation>
+        <translation>Harici disk bulunamadı. Bir USB bellek veya disk tak, sonra Yenile'ye bas.</translation>
     </message>
     <message>
         <source>Not enough free space. Choose fewer folders or another disk.</source>
-        <translation>Yeterli boş alan yok. Daha az klasör ya da başka bir disk seçin.</translation>
+        <translation>Yeterli boş alan yok. Daha az klasör ya da başka bir disk seç.</translation>
     </message>
     <message>
         <source>Open</source>
@@ -3142,7 +3142,7 @@ Sistem bu duruma döndürülecek. Yeniden başlatma gerektirir.</translation>
     </message>
     <message>
         <source>Into a new folder (Linwas-Geri-Yukleme in your home folder) — safest</source>
-        <translation>Yeni bir klasöre (ev klasörünüzde Linwas-Geri-Yukleme) — en güvenlisi</translation>
+        <translation>Yeni bir klasöre (ev klasöründe Linwas-Geri-Yukleme) — en güvenlisi</translation>
     </message>
     <message>
         <source>Restore</source>
@@ -4017,7 +4017,7 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <source>You can have at most {n} custom plans.</source>
-        <translation>En fazla {n} özel plan oluşturabilirsiniz.</translation>
+        <translation>En fazla {n} özel plan oluşturabilirsin.</translation>
     </message>
     <message>
         <source>You have unsaved changes.</source>
@@ -4137,11 +4137,11 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <source>Install power-profiles-daemon to use the system power modes.</source>
-        <translation>Sistem güç modlarını kullanmak için power-profiles-daemon kurun.</translation>
+        <translation>Sistem güç modlarını kullanmak için power-profiles-daemon kur.</translation>
     </message>
     <message>
         <source>Install powertop for a detailed measurement of power use.</source>
-        <translation>Güç tüketimini ayrıntılı ölçmek için powertop kurun.</translation>
+        <translation>Güç tüketimini ayrıntılı ölçmek için powertop kur.</translation>
     </message>
     <message>
         <source>Item</source>
@@ -4241,7 +4241,7 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <source>The battery holds {n}% of its original capacity; consider replacing it.</source>
-        <translation>Pil, ilk kapasitesinin %{n} kadarını tutuyor; değiştirmeyi düşünün.</translation>
+        <translation>Pil, ilk kapasitesinin %{n} kadarını tutuyor; değiştirmeyi düşün.</translation>
     </message>
     <message>
         <source>The computer is using {w} W on battery, which is high.</source>
@@ -4392,7 +4392,7 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <source>Enter a key first.</source>
-        <translation>Önce bir anahtar girin.</translation>
+        <translation>Önce bir anahtar gir.</translation>
     </message>
     <message>
         <source>Keys are stored in the system keyring and never written to disk as plain text. “Test” only lists models and uses no tokens.</source>
@@ -4408,7 +4408,7 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <source>Paste API key here</source>
-        <translation>API anahtarını buraya yapıştırın</translation>
+        <translation>API anahtarını buraya yapıştır</translation>
     </message>
     <message>
         <source>Show</source>
@@ -4520,9 +4520,6 @@ Devam edilsin mi?</translation>
     </message>
 </context>
 <context>
-    <name>AIDock</name>
-</context>
-<context>
     <name>AllSettingsPage</name>
     <message>
         <source>About this computer</source>
@@ -4586,7 +4583,7 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <source>Like the Windows Control Panel. Settings marked Linwas open in Linwas; right-click them to open the same setting in your system settings.</source>
-        <translation>Windows'taki Denetim Masası gibi. Linwas etiketli ayarlar Linwas'ta açılır; aynı ayarı sistem ayarlarında açmak için sağ tıklayın.</translation>
+        <translation>Windows'taki Denetim Masası gibi. Linwas etiketli ayarlar Linwas'ta açılır; aynı ayarı sistem ayarlarında açmak için sağ tıkla.</translation>
     </message>
     <message>
         <source>Linwas</source>
@@ -4606,7 +4603,7 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <source>No settings match your search.</source>
-        <translation>Aramanıza uyan ayar yok.</translation>
+        <translation>Aramana uyan ayar yok.</translation>
     </message>
     <message>
         <source>Notifications</source>
@@ -4626,7 +4623,7 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <source>Opens in Linwas; right-click for system settings</source>
-        <translation>Linwas'ta açılır; sistem ayarları için sağ tıklayın</translation>
+        <translation>Linwas'ta açılır; sistem ayarları için sağ tıkla</translation>
     </message>
     <message>
         <source>Opens in your system settings</source>
@@ -4682,7 +4679,7 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <source>What apps can see and which alerts you get</source>
-        <translation>Uygulamaların neleri görebileceği ve hangi uyarıları alacağınız</translation>
+        <translation>Uygulamaların neleri görebileceği ve hangi uyarıları alacağın</translation>
     </message>
     <message>
         <source>Wi-Fi</source>
@@ -4705,7 +4702,7 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <source>Choose a picture</source>
-        <translation>Resim seçin</translation>
+        <translation>Resim seç</translation>
     </message>
     <message>
         <source>Choose a picture…</source>
@@ -4753,7 +4750,7 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <source>Linwas can change this on GNOME and Cinnamon. Use “Open in system settings” on this desktop.</source>
-        <translation>Linwas bunu GNOME ve Cinnamon'da değiştirebilir. Bu masaüstünde “Sistem ayarlarında aç” düğmesini kullanın.</translation>
+        <translation>Linwas bunu GNOME ve Cinnamon'da değiştirebilir. Bu masaüstünde “Sistem ayarlarında aç” düğmesini kullan.</translation>
     </message>
     <message>
         <source>Makes text bigger or smaller everywhere, without blurring.</source>
@@ -4984,7 +4981,7 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <source>In the background Linwas shows notifications about updates and problems. Open it again from the application menu.</source>
-        <translation>Linwas arka planda güncellemeler ve sorunlar hakkında bildirim gösterir. Uygulama menüsünden yeniden açabilirsiniz.</translation>
+        <translation>Linwas arka planda güncellemeler ve sorunlar hakkında bildirim gösterir. Uygulama menüsünden yeniden açabilirsin.</translation>
     </message>
     <message>
         <source>Keep running in the background</source>
@@ -5048,7 +5045,7 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <source>Found a bug or have an idea? Report it on the project page; your system information is added and personal details are masked.</source>
-        <translation>Bir hata mı buldunuz ya da bir fikriniz mi var? Proje sayfasında bildirin; sistem bilgileriniz eklenir, kişisel bilgiler gizlenir.</translation>
+        <translation>Bir hata mı buldun ya da bir fikrin mi var? Proje sayfasında bildir; sistem bilgilerin eklenir, kişisel bilgiler gizlenir.</translation>
     </message>
     <message>
         <source>Linwas: the licence will be chosen before the first public release.</source>
@@ -5060,7 +5057,7 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <source>Move your settings</source>
-        <translation>Ayarlarınızı taşıyın</translation>
+        <translation>Ayarlarını taşı</translation>
     </message>
     <message>
         <source>Needed for “Return to the previous driver”</source>
@@ -5124,7 +5121,7 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <source>Return all Linwas settings to their defaults. Your data, API keys and the changes Linwas made to the system are not affected.</source>
-        <translation>Bütün Linwas ayarlarını varsayılana döndürür. Verileriniz, API anahtarlarınız ve Linwas'ın sistemde yaptığı değişiklikler etkilenmez.</translation>
+        <translation>Bütün Linwas ayarlarını varsayılana döndürür. Verilerin, API anahtarların ve Linwas'ın sistemde yaptığı değişiklikler etkilenmez.</translation>
     </message>
     <message>
         <source>Return all Linwas settings to their defaults?</source>
@@ -5136,7 +5133,7 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <source>Save Linwas settings to a file and load them on another computer. API keys are not written to the file.</source>
-        <translation>Linwas ayarlarını bir dosyaya kaydedip başka bir bilgisayarda yükleyin. API anahtarları dosyaya yazılmaz.</translation>
+        <translation>Linwas ayarlarını bir dosyaya kaydedip başka bir bilgisayarda yükle. API anahtarları dosyaya yazılmaz.</translation>
     </message>
     <message>
         <source>Saved conversations with the assistant</source>
@@ -5212,7 +5209,7 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <source>Tokens used per month and your monthly limits</source>
-        <translation>Aylık kullanılan token ve aylık sınırlarınız</translation>
+        <translation>Aylık kullanılan token ve aylık sınırların</translation>
     </message>
     <message>
         <source>Undo records: {n} (kept by the system, managed under Backups &amp; Rollback)</source>
@@ -5998,7 +5995,7 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <source>A full backup (Timeshift snapshot) lets you return the whole system to today's state if something goes wrong. It can take a few minutes.</source>
-        <translation>Tam yedek (Timeshift anlık görüntüsü), bir sorun çıkarsa bütün sistemi bugünkü hâline döndürmenizi sağlar. Birkaç dakika sürebilir.</translation>
+        <translation>Tam yedek (Timeshift anlık görüntüsü), bir sorun çıkarsa bütün sistemi bugünkü hâline döndürmeni sağlar. Birkaç dakika sürebilir.</translation>
     </message>
     <message>
         <source>AI assistant (optional)</source>
@@ -6018,7 +6015,7 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <source>Coming from Windows?</source>
-        <translation>Windows'tan mı geliyorsunuz?</translation>
+        <translation>Windows'tan mı geliyorsun?</translation>
     </message>
     <message>
         <source>Finish</source>
@@ -6038,11 +6035,11 @@ Devam edilsin mi?</translation>
     </message>
     <message>
         <source>Linwas can bring your documents, bookmarks and settings from a Windows partition or an external disk.</source>
-        <translation>Linwas belgelerinizi, yer imlerinizi ve ayarlarınızı Windows bölümünden ya da harici diskten getirebilir.</translation>
+        <translation>Linwas belgelerini, yer imlerini ve ayarlarını Windows bölümünden ya da harici diskten getirebilir.</translation>
     </message>
     <message>
         <source>Linwas checks your computer for common problems.</source>
-        <translation>Linwas bilgisayarınızı sık görülen sorunlara karşı denetler.</translation>
+        <translation>Linwas bilgisayarını sık görülen sorunlara karşı denetler.</translation>
     </message>
     <message>
         <source>Linwas helps you use Linux without the terminal.
@@ -6054,15 +6051,15 @@ Devam edilsin mi?</translation>
 • AI Question: ask anything (optional)
 
 Changes are collected in a queue at the bottom. Nothing runs until you press Apply and enter your password once.</source>
-        <translation>Linwas, Linux'u terminal kullanmadan kullanmanıza yardım eder.
+        <translation>Linwas, Linux'u terminal kullanmadan kullanmana yardım eder.
 
 • Sistem: güncellemeler, sürücüler, Wi-Fi, yedekler ve daha fazlası
-• Arayüz: masaüstünü Windows'a benzetin
-• Programlar: program kurun ve kaldırın
-• Sorun Giderme: sık görülen sorunları bulun ve düzeltin
-• Yapay Zekâ Sorusu: her şeyi sorun (isteğe bağlı)
+• Arayüz: masaüstünü Windows'a benzet
+• Programlar: program kur ve kaldır
+• Sorun Giderme: sık görülen sorunları bul ve düzelt
+• Yapay Zekâ Sorusu: her şeyi sor (isteğe bağlı)
 
-Değişiklikler alttaki kuyrukta toplanır. Uygula'ya basıp şifrenizi bir kez girmeden hiçbir şey çalışmaz.</translation>
+Değişiklikler alttaki kuyrukta toplanır. Uygula'ya basıp şifreni bir kez girmeden hiçbir şey çalışmaz.</translation>
     </message>
     <message>
         <source>Next</source>
@@ -6086,23 +6083,23 @@ Değişiklikler alttaki kuyrukta toplanır. Uygula'ya basıp şifrenizi bir kez 
     </message>
     <message>
         <source>Timeshift makes full system backups so you can undo big changes. It is not installed yet.</source>
-        <translation>Timeshift tam sistem yedeği alır; böylece büyük değişiklikleri geri alabilirsiniz. Henüz kurulu değil.</translation>
+        <translation>Timeshift tam sistem yedeği alır; böylece büyük değişiklikleri geri alabilirsin. Henüz kurulu değil.</translation>
     </message>
     <message>
         <source>Welcome to Linwas</source>
-        <translation>Linwas'a hoş geldiniz</translation>
+        <translation>Linwas'a hoş geldin</translation>
     </message>
     <message>
         <source>Welcome!</source>
-        <translation>Hoş geldiniz!</translation>
+        <translation>Hoş geldin!</translation>
     </message>
     <message>
         <source>With a free Gemini key (or ChatGPT / DeepSeek) you can ask questions and get help with errors. You can also do this later in AI Question › AI settings.</source>
-        <translation>Ücretsiz bir Gemini anahtarıyla (ya da ChatGPT / DeepSeek) soru sorabilir ve hatalarda yardım alabilirsiniz. Bunu daha sonra Yapay Zekâ Sorusu › AI ayarları'ndan da yapabilirsiniz.</translation>
+        <translation>Ücretsiz bir Gemini anahtarıyla (ya da ChatGPT / DeepSeek) soru sorabilir ve hatalarda yardım alabilirsin. Bunu daha sonra Yapay Zekâ Sorusu › AI ayarları'ndan da yapabilirsin.</translation>
     </message>
     <message>
         <source>⚠ {n} problem(s) found. You'll find the fixes in Troubleshooting.</source>
-        <translation>⚠ {n} sorun bulundu. Çözümleri Sorun Giderme sayfasında bulabilirsiniz.</translation>
+        <translation>⚠ {n} sorun bulundu. Çözümleri Sorun Giderme sayfasında bulabilirsin.</translation>
     </message>
     <message>
         <source>✓ No problems found.</source>
@@ -6129,7 +6126,7 @@ Değişiklikler alttaki kuyrukta toplanır. Uygula'ya basıp şifrenizi bir kez 
     </message>
     <message>
         <source>Personal information (user names, addresses, keys) has been hidden. Check the report, then open it on GitHub. No GitHub account? Copy or save it and send it another way.</source>
-        <translation>Kişisel bilgiler (kullanıcı adları, adresler, anahtarlar) gizlendi. Raporu kontrol edin, sonra GitHub'da açın. GitHub hesabınız yoksa kopyalayın ya da kaydedip başka bir yolla gönderin.</translation>
+        <translation>Kişisel bilgiler (kullanıcı adları, adresler, anahtarlar) gizlendi. Raporu kontrol et, sonra GitHub'da aç. GitHub hesabın yoksa kopyala ya da kaydedip başka bir yolla gönder.</translation>
     </message>
     <message>
         <source>Report</source>
@@ -6156,7 +6153,7 @@ Değişiklikler alttaki kuyrukta toplanır. Uygula'ya basıp şifrenizi bir kez 
     <name>DebInstallDialog</name>
     <message>
         <source>Adds a software source or signing key to your system.</source>
-        <translation>Sisteminize bir yazılım kaynağı veya imza anahtarı ekler.</translation>
+        <translation>Sistemine bir yazılım kaynağı veya imza anahtarı ekler.</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -6172,7 +6169,7 @@ Değişiklikler alttaki kuyrukta toplanır. Uygula'ya basıp şifrenizi bir kez 
     </message>
     <message>
         <source>High risk — install only if you trust the source</source>
-        <translation>Yüksek risk — yalnızca kaynağa güveniyorsanız kurun</translation>
+        <translation>Yüksek risk — yalnızca kaynağa güveniyorsan kur</translation>
     </message>
     <message>
         <source>Install</source>
@@ -6220,14 +6217,14 @@ Değişiklikler alttaki kuyrukta toplanır. Uygula'ya basıp şifrenizi bir kez 
     </message>
     <message>
         <source>This program is also in your system's software sources (version {version}). Installing from there is safer and it updates automatically.</source>
-        <translation>Bu program sisteminizin yazılım kaynaklarında da var (sürüm {version}). Oradan kurmak daha güvenlidir ve kendiliğinden güncellenir.</translation>
+        <translation>Bu program sisteminin yazılım kaynaklarında da var (sürüm {version}). Oradan kurmak daha güvenlidir ve kendiliğinden güncellenir.</translation>
     </message>
 </context>
 <context>
     <name>MigrateGuides</name>
     <message>
         <source>Choose Wi-Fi XML files</source>
-        <translation>Wi-Fi XML dosyalarını seçin</translation>
+        <translation>Wi-Fi XML dosyalarını seç</translation>
     </message>
     <message>
         <source>Choose Wi-Fi XML files…</source>
@@ -6243,11 +6240,11 @@ Değişiklikler alttaki kuyrukta toplanır. Uygula'ya basıp şifrenizi bir kez 
     netsh wlan export profile key=clear folder=E:\
 
 (E: is your USB stick.) Then choose those XML files here; Linwas adds the networks with their passwords. Delete the XML files afterwards.</source>
-        <translation>Windows'ta Komut İstemi'ni açın ve şunu çalıştırın:
+        <translation>Windows'ta Komut İstemi'ni aç ve şunu çalıştır:
 
     netsh wlan export profile key=clear folder=E:\
 
-(E: USB belleğinizdir.) Sonra bu XML dosyalarını burada seçin; Linwas ağları şifreleriyle birlikte ekler. İşiniz bitince XML dosyalarını silin.</translation>
+(E: USB belleğindir.) Sonra bu XML dosyalarını burada seç; Linwas ağları şifreleriyle birlikte ekler. İşin bitince XML dosyalarını sil.</translation>
     </message>
     <message>
         <source>Outlook</source>
@@ -6261,9 +6258,9 @@ On Windows (Outlook): File › Open &amp; Export › Import/Export › Export to
 On Linux: install Thunderbird (Software page), add the “ImportExportTools NG” add-on, then use Tools › ImportExportTools NG › Import PST/mbox.</source>
         <translation>Outlook e-postaları Thunderbird'e taşınabilir.
 
-Windows'ta (Outlook): Dosya › Aç ve Dışarı Aktar › İçeri/Dışarı Aktar › Dosyaya aktar › Outlook Veri Dosyası (.pst). USB belleğe kaydedin.
+Windows'ta (Outlook): Dosya › Aç ve Dışarı Aktar › İçeri/Dışarı Aktar › Dosyaya aktar › Outlook Veri Dosyası (.pst). USB belleğe kaydet.
 
-Linux'ta: Thunderbird'ü kurun (Programlar sayfası), “ImportExportTools NG” eklentisini ekleyin, sonra Araçlar › ImportExportTools NG › PST/mbox içe aktar'ı kullanın.</translation>
+Linux'ta: Thunderbird'ü kur (Programlar sayfası), “ImportExportTools NG” eklentisini ekle, sonra Araçlar › ImportExportTools NG › PST/mbox içe aktar'ı kullan.</translation>
     </message>
     <message>
         <source>Passwords</source>
@@ -6284,12 +6281,12 @@ On Linux:
 
 Windows'ta:
 1. Chrome: Ayarlar › Şifreler (Google Şifre Yöneticisi) › Ayarlar › Şifreleri dışa aktar. Edge: Ayarlar › Parolalar › … › Parolaları dışarı aktar.
-2. CSV dosyasını USB belleğe kaydedin.
+2. CSV dosyasını USB belleğe kaydet.
 
 Linux'ta:
 3. Firefox: about:logins › … › Dosyadan içe aktar.
    Chrome: Ayarlar › Şifreler › Ayarlar › Şifreleri içe aktar.
-4. Ardından CSV dosyasını silin — şifreleriniz içinde düz metin olarak durur.</translation>
+4. Ardından CSV dosyasını sil — şifrelerin içinde düz metin olarak durur.</translation>
     </message>
     <message>
         <source>Step-by-step guides</source>
@@ -6336,7 +6333,7 @@ Linux'ta:
     </message>
     <message>
         <source>Nothing found. Try another word or ask the assistant.</source>
-        <translation>Bir şey bulunamadı. Başka bir sözcük deneyin ya da yardımcıya sorun.</translation>
+        <translation>Bir şey bulunamadı. Başka bir sözcük dene ya da yardımcıya sor.</translation>
     </message>
     <message>
         <source>Open</source>
@@ -6356,7 +6353,7 @@ Linux'ta:
     </message>
     <message>
         <source>Type what you used on Windows — a setting, a program or a shortcut.</source>
-        <translation>Windows'ta kullandığınız şeyi yazın — bir ayar, program ya da kısayol.</translation>
+        <translation>Windows'ta kullandığın şeyi yaz — bir ayar, program ya da kısayol.</translation>
     </message>
     <message>
         <source>e.g. Control Panel, Word, Ctrl+Alt+Del</source>
@@ -6419,7 +6416,7 @@ Linux'ta:
     </message>
     <message>
         <source>Medium risk — open only if you trust where it came from</source>
-        <translation>Orta risk — yalnızca kaynağına güveniyorsanız açın</translation>
+        <translation>Orta risk — yalnızca kaynağına güveniyorsan aç</translation>
     </message>
     <message>
         <source>Normally all Windows programs share one environment (like one C: drive). A separate one keeps this program apart and is removed completely with it.</source>
@@ -6447,7 +6444,7 @@ Linux'ta:
     </message>
     <message>
         <source>Risky files always open in a separate environment, so they can't affect your other Windows programs.</source>
-        <translation>Riskli dosyalar her zaman ayrı bir ortamda açılır; böylece diğer Windows programlarınızı etkileyemez.</translation>
+        <translation>Riskli dosyalar her zaman ayrı bir ortamda açılır; böylece diğer Windows programlarını etkileyemez.</translation>
     </message>
     <message>
         <source>Run setup with Wine</source>
@@ -6475,11 +6472,11 @@ Linux'ta:
     </message>
     <message>
         <source>This is not a valid Windows program. Don't open it.</source>
-        <translation>Bu geçerli bir Windows programı değil. Açmayın.</translation>
+        <translation>Bu geçerli bir Windows programı değil. Açma.</translation>
     </message>
     <message>
         <source>Windows programs open with Wine, which is not installed yet. Linwas can install it from your system's software sources.</source>
-        <translation>Windows programları Wine ile açılır; Wine henüz kurulu değil. Linwas onu sisteminizin yazılım kaynaklarından kurabilir.</translation>
+        <translation>Windows programları Wine ile açılır; Wine henüz kurulu değil. Linwas onu sisteminin yazılım kaynaklarından kurabilir.</translation>
     </message>
     <message>
         <source>unknown</source>
@@ -6503,7 +6500,7 @@ Linux'ta:
     </message>
     <message>
         <source>The program gets its own Windows environment, so it can't affect your other programs and is removed completely with it.</source>
-        <translation>Program kendi Windows ortamını alır; böylece diğer programlarınızı etkileyemez ve silindiğinde tamamen kaldırılır.</translation>
+        <translation>Program kendi Windows ortamını alır; böylece diğer programlarını etkileyemez ve silindiğinde tamamen kaldırılır.</translation>
     </message>
     <message>
         <source>This is a game</source>
@@ -6546,7 +6543,7 @@ Linux'ta:
     </message>
     <message>
         <source>No Windows programs yet. Open a setup file (.exe or .msi) to install one.</source>
-        <translation>Henüz Windows programı yok. Kurmak için bir kurulum dosyası (.exe ya da .msi) açın.</translation>
+        <translation>Henüz Windows programı yok. Kurmak için bir kurulum dosyası (.exe ya da .msi) aç.</translation>
     </message>
     <message>
         <source>No environments yet.</source>
@@ -6574,7 +6571,7 @@ Linux'ta:
     </message>
     <message>
         <source>Windows programs run with Wine. Prefer a Linux alternative when there is one; it is faster and gets updates automatically.</source>
-        <translation>Windows programları Wine ile çalışır. Linux alternatifi varsa onu tercih edin; daha hızlıdır ve otomatik güncellenir.</translation>
+        <translation>Windows programları Wine ile çalışır. Linux alternatifi varsa onu tercih et; daha hızlıdır ve otomatik güncellenir.</translation>
     </message>
     <message>
         <source>Wine is not installed.</source>
@@ -6582,7 +6579,7 @@ Linux'ta:
     </message>
     <message>
         <source>Wine's program list will open. Select {name} and click Remove.</source>
-        <translation>Wine'ın program listesi açılacak. {name} programını seçip Kaldır'a tıklayın.</translation>
+        <translation>Wine'ın program listesi açılacak. {name} programını seçip Kaldır'a tıkla.</translation>
     </message>
     <message>
         <source>did not work in the shared environment</source>
@@ -6598,7 +6595,7 @@ Linux'ta:
     </message>
     <message>
         <source>your choice</source>
-        <translation>sizin seçiminiz</translation>
+        <translation>senin seçimin</translation>
     </message>
     <message>
         <source>{name} — separate ({why})</source>
@@ -6632,7 +6629,7 @@ Linux'ta:
     </message>
     <message>
         <source>From your system's software sources</source>
-        <translation>Sisteminizin yazılım kaynaklarından</translation>
+        <translation>Sisteminin yazılım kaynaklarından</translation>
     </message>
     <message>
         <source>Install</source>
@@ -6754,7 +6751,7 @@ Linux'ta:
     </message>
     <message>
         <source>No Windows programs yet. Open a setup file (.exe or .msi) to install one.</source>
-        <translation>Henüz Windows programı yok. Kurmak için bir kurulum dosyası (.exe ya da .msi) açın.</translation>
+        <translation>Henüz Windows programı yok. Kurmak için bir kurulum dosyası (.exe ya da .msi) aç.</translation>
     </message>
     <message>
         <source>No program found in this environment.</source>
@@ -6770,7 +6767,7 @@ Linux'ta:
     </message>
     <message>
         <source>Windows programs run with Bottles; each program gets its own Windows environment. Prefer a Linux alternative when there is one; it is faster and gets updates automatically.</source>
-        <translation>Windows programları Bottles ile çalışır; her program kendi Windows ortamını alır. Linux alternatifi varsa onu tercih edin; daha hızlıdır ve kendiliğinden güncellenir.</translation>
+        <translation>Windows programları Bottles ile çalışır; her program kendi Windows ortamını alır. Linux alternatifi varsa onu tercih et; daha hızlıdır ve kendiliğinden güncellenir.</translation>
     </message>
     <message>
         <source>risky file</source>
@@ -6799,7 +6796,7 @@ The first time this can take several minutes (Wine is downloaded).</source>
     </message>
     <message>
         <source>Setup finished, but no installed program was found. If setup was cancelled you can delete this environment under Windows programs.</source>
-        <translation>Kurulum bitti ama kurulu bir program bulunamadı. Kurulumu iptal ettiyseniz bu ortamı Windows programları sekmesinden silebilirsiniz.</translation>
+        <translation>Kurulum bitti ama kurulu bir program bulunamadı. Kurulumu iptal ettiysen bu ortamı Windows programları sekmesinden silebilirsin.</translation>
     </message>
     <message>
         <source>The Windows environment for {name} could not be created.</source>
@@ -6820,6 +6817,86 @@ The first time this can take several minutes (Wine is downloaded).</source>
 </context>
 <context>
     <name>UpdateCenterPage</name>
+    <message>
+        <source>Discard</source>
+        <translation>Vazgeç</translation>
+    </message>
+    <message>
+        <source>Which apps should be updated?</source>
+        <translation>Hangi uygulamalar güncellensin?</translation>
+    </message>
+    <message>
+        <source>All apps (recommended)</source>
+        <translation>Hepsi (önerilen)</translation>
+    </message>
+    <message>
+        <source>All apps except the ones I choose</source>
+        <translation>Hepsi, seçtiklerim hariç</translation>
+    </message>
+    <message>
+        <source>Only the apps I choose</source>
+        <translation>Yalnızca seçtiklerim</translation>
+    </message>
+    <message>
+        <source>Choose apps…</source>
+        <translation>Uygulamaları seç…</translation>
+    </message>
+    <message>
+        <source>{n} app(s) chosen</source>
+        <translation>{n} uygulama seçildi</translation>
+    </message>
+    <message>
+        <source>No apps chosen</source>
+        <translation>Uygulama seçilmedi</translation>
+    </message>
+    <message>
+        <source>Still install security updates and system components (recommended)</source>
+        <translation>Güvenlik güncellemelerini ve sistem bileşenlerini yine de kur (önerilen)</translation>
+    </message>
+    <message>
+        <source>Security holes will not be closed automatically while this is off.</source>
+        <translation>Bu kapalıyken güvenlik açıkları kendiliğinden kapanmaz.</translation>
+    </message>
+    <message>
+        <source>{n} update(s) held back by your app choice.</source>
+        <translation>Uygulama seçimin gereği {n} güncelleme bekletildi.</translation>
+    </message>
+    <message>
+        <source>{n} app(s) excluded</source>
+        <translation>{n} uygulama hariç</translation>
+    </message>
+    <message>
+        <source>only {n} chosen app(s)</source>
+        <translation>yalnızca seçilen {n} uygulama</translation>
+    </message>
+    <message>
+        <source>A new kernel is among the updates, but there isn't enough room for it in the boot area. The other updates can be installed now and the kernel will wait. Free some space first?</source>
+        <translation>Güncellemeler arasında yeni bir çekirdek var, ama açılış alanında ona yetecek yer yok. Diğer güncellemeler şimdi kurulabilir, çekirdek bekler. Önce yer açılsın mı?</translation>
+    </message>
+    <message>
+        <source>A new kernel is among the updates. It takes effect after a restart and needs room in the boot area. Install it too?
+
+If you choose No, the other updates are installed and the kernel waits.</source>
+        <translation>Güncellemeler arasında yeni bir çekirdek var. Yeniden başlatınca devreye girer ve açılış alanında yer ister. O da kurulsun mu?
+
+Hayır dersen diğer güncellemeler kurulur, çekirdek bekler.</translation>
+    </message>
+    <message>
+        <source>New kernel</source>
+        <translation>Yeni çekirdek</translation>
+    </message>
+    <message>
+        <source>A new kernel is waiting, but the boot area is too full for it. The update would fail halfway. Free some space first.</source>
+        <translation>Yeni bir çekirdek bekliyor, ama açılış alanı onun için fazla dolu. Güncelleme yarıda kalır. Önce yer aç.</translation>
+    </message>
+    <message>
+        <source>Free up the boot area</source>
+        <translation>Açılış alanında yer aç</translation>
+    </message>
+    <message>
+        <source>The boot area is full</source>
+        <translation>Açılış alanı dolu</translation>
+    </message>
     <message>
         <source>Advanced options</source>
         <translation>Gelişmiş seçenekler</translation>
@@ -6858,7 +6935,7 @@ The first time this can take several minutes (Wine is downloaded).</source>
     </message>
     <message>
         <source>Downloads the latest package information (asks for your password).</source>
-        <translation>En güncel paket bilgilerini indirir (şifrenizi sorar).</translation>
+        <translation>En güncel paket bilgilerini indirir (şifreni sorar).</translation>
     </message>
     <message>
         <source>Drivers</source>
@@ -6881,8 +6958,8 @@ The first time this can take several minutes (Wine is downloaded).</source>
         <translation>Tümünü kur</translation>
     </message>
     <message>
-        <source>Install system and security updates automatically</source>
-        <translation>Sistem ve güvenlik güncellemelerini otomatik kur</translation>
+        <source>Install system, security and Flatpak app updates automatically</source>
+        <translation>Sistem, güvenlik ve Flatpak uygulama güncellemelerini otomatik kur</translation>
     </message>
     <message>
         <source>Install updates</source>
@@ -6910,7 +6987,7 @@ The first time this can take several minutes (Wine is downloaded).</source>
     </message>
     <message>
         <source>Linwas checks once a day. It waits while the laptop runs on battery and on metered connections (e.g. a phone hotspot). Driver changes, a new kernel series and firmware are never installed without you. Linwas never restarts the computer by itself.</source>
-        <translation>Linwas günde bir kez denetler. Dizüstü bilgisayar pille çalışırken ve ölçülü bağlantılarda (ör. telefondan paylaşılan internet) bekler. Sürücü değişiklikleri, yeni çekirdek serisi ve firmware sizin onayınız olmadan asla kurulmaz. Linwas bilgisayarı kendiliğinden yeniden başlatmaz.</translation>
+        <translation>Linwas günde bir kez denetler. Dizüstü bilgisayar pille çalışırken ve ölçülü bağlantılarda (ör. telefondan paylaşılan internet) bekler. Sürücü değişiklikleri, yeni çekirdek serisi ve firmware senin onayın olmadan asla kurulmaz. Linwas bilgisayarı kendiliğinden yeniden başlatmaz.</translation>
     </message>
     <message>
         <source>Loading…</source>
@@ -6933,10 +7010,6 @@ The first time this can take several minutes (Wine is downloaded).</source>
         <translation>Bu saatte yeniden başlat</translation>
     </message>
     <message>
-        <source>Restart at {time}</source>
-        <translation>Saat {time} yeniden başlat</translation>
-    </message>
-    <message>
         <source>Restart now</source>
         <translation>Şimdi yeniden başlat</translation>
     </message>
@@ -6950,7 +7023,7 @@ The first time this can take several minutes (Wine is downloaded).</source>
     </message>
     <message>
         <source>Save your work and close your programs. Restart the computer now?</source>
-        <translation>Çalışmalarınızı kaydedip programlarınızı kapatın. Bilgisayar şimdi yeniden başlatılsın mı?</translation>
+        <translation>Çalışmalarını kaydedip programlarını kapat. Bilgisayar şimdi yeniden başlatılsın mı?</translation>
     </message>
     <message>
         <source>Take a quick system backup (Timeshift) before installing</source>
@@ -6978,7 +7051,7 @@ The first time this can take several minutes (Wine is downloaded).</source>
     </message>
     <message>
         <source>You're up to date</source>
-        <translation>Güncelsiniz</translation>
+        <translation>Güncelsin</translation>
     </message>
     <message>
         <source>automatic updates are off</source>
@@ -7092,6 +7165,14 @@ The first time this can take several minutes (Wine is downloaded).</source>
         <source>updates waiting</source>
         <translation>güncelleme bekliyor</translation>
     </message>
+    <message>
+        <source>Download speed limit</source>
+        <translation>İndirme hızı sınırı</translation>
+    </message>
+    <message>
+        <source>No limit</source>
+        <translation>Sınırsız</translation>
+    </message>
 </context>
 <context>
     <name>DriverDescriptions</name>
@@ -7145,7 +7226,7 @@ The first time this can take several minutes (Wine is downloaded).</source>
     </message>
     <message>
         <source>Printer driver for this brand, from your system's software sources.</source>
-        <translation>Bu marka için yazıcı sürücüsü, sisteminizin yazılım kaynaklarından.</translation>
+        <translation>Bu marka için yazıcı sürücüsü, sisteminin yazılım kaynaklarından.</translation>
     </message>
     <message>
         <source>Realtek network firmware — required for some Realtek cards.</source>
@@ -7184,7 +7265,7 @@ The first time this can take several minutes (Wine is downloaded).</source>
     </message>
     <message>
         <source>Choose a driver</source>
-        <translation>Sürücü seçin</translation>
+        <translation>Sürücü seç</translation>
     </message>
     <message>
         <source>For the driver to work, its signing key must be registered. When the computer restarts, a blue screen (MOK management) appears:
@@ -7193,10 +7274,10 @@ The first time this can take several minutes (Wine is downloaded).</source>
 3. Choose “Reboot”.
 If you miss the screen, the driver will not load; you can register the key again from the Drivers page.</source>
         <translation>Sürücünün çalışması için imza anahtarının kaydedilmesi gerekiyor. Bilgisayar yeniden başladığında mavi bir ekran (MOK yönetimi) açılır:
-1. “Enroll MOK”, ardından “Continue” ve “Yes”i seçin.
-2. Yukarıdaki şifreyi yazın (yazarken rakamlar görünmez).
-3. “Reboot”u seçin.
-Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfasından yeniden kaydedebilirsiniz.</translation>
+1. “Enroll MOK”, ardından “Continue” ve “Yes”i seç.
+2. Yukarıdaki şifreyi yaz (yazarken rakamlar görünmez).
+3. “Reboot”u seç.
+Bu ekranı kaçırırsan sürücü yüklenmez; anahtarı Sürücüler sayfasından yeniden kaydedebilirsin.</translation>
     </message>
     <message>
         <source>I wrote it down, continue</source>
@@ -7220,11 +7301,11 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Secure Boot is on. Write down this one-time password:</source>
-        <translation>Secure Boot açık. Bu tek kullanımlık şifreyi not edin:</translation>
+        <translation>Secure Boot açık. Bu tek kullanımlık şifreyi not et:</translation>
     </message>
     <message>
         <source>The recommended driver suits most computers. Choose another version only if the recommended one causes problems. A system backup is taken first when Timeshift is installed, and you can return to the previous driver later.</source>
-        <translation>Önerilen sürücü çoğu bilgisayar için uygundur. Başka bir sürümü yalnızca önerilen sorun çıkarırsa seçin. Timeshift kuruluysa önce sistem yedeği alınır; daha sonra önceki sürücüye dönebilirsiniz.</translation>
+        <translation>Önerilen sürücü çoğu bilgisayar için uygundur. Başka bir sürümü yalnızca önerilen sorun çıkarırsa seç. Timeshift kuruluysa önce sistem yedeği alınır; daha sonra önceki sürücüye dönebilirsin.</translation>
     </message>
     <message>
         <source>only for older cards</source>
@@ -7247,7 +7328,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Do not turn off the computer while firmware is updating. Some updates finish during the next restart.</source>
-        <translation>Firmware güncellenirken bilgisayarı kapatmayın. Bazı güncellemeler bir sonraki yeniden başlatmada tamamlanır.</translation>
+        <translation>Firmware güncellenirken bilgisayarı kapatma. Bazı güncellemeler bir sonraki yeniden başlatmada tamamlanır.</translation>
     </message>
     <message>
         <source>Download latest firmware information</source>
@@ -7259,7 +7340,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Downloads the list of firmware updates from LVFS (asks for your password).</source>
-        <translation>Firmware güncellemelerinin listesini LVFS'ten indirir (şifrenizi sorar).</translation>
+        <translation>Firmware güncellemelerinin listesini LVFS'ten indirir (şifreni sorar).</translation>
     </message>
     <message>
         <source>Finishes during the next restart.</source>
@@ -7299,11 +7380,11 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>No firmware updates. Your devices are up to date.</source>
-        <translation>Firmware güncellemesi yok. Aygıtlarınız güncel.</translation>
+        <translation>Firmware güncellemesi yok. Aygıtların güncel.</translation>
     </message>
     <message>
         <source>Plug in the computer to update this device.</source>
-        <translation>Bu aygıtı güncellemek için bilgisayarı prize takın.</translation>
+        <translation>Bu aygıtı güncellemek için bilgisayarı prize tak.</translation>
     </message>
     <message>
         <source>Processor microcode</source>
@@ -7351,7 +7432,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Update the firmware of {name}? Keep the computer plugged in and do not turn it off until it finishes.</source>
-        <translation>{name} firmware'i güncellensin mi? Bitene kadar bilgisayarı prize takılı tutun ve kapatmayın.</translation>
+        <translation>{name} firmware'i güncellensin mi? Bitene kadar bilgisayarı prize takılı tut ve kapatma.</translation>
     </message>
     <message>
         <source>can be updated</source>
@@ -7390,7 +7471,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>NVIDIA driver {new} is available; you use {current}. Open Drivers to switch; a system backup is taken first.</source>
-        <translation>NVIDIA {new} sürücüsü çıktı; siz {current} kullanıyorsunuz. Geçmek için Sürücüler'i açın; önce sistem yedeği alınır.</translation>
+        <translation>NVIDIA {new} sürücüsü çıktı; sen {current} kullanıyorsun. Geçmek için Sürücüler'i aç; önce sistem yedeği alınır.</translation>
     </message>
     <message>
         <source>Open</source>
@@ -7398,7 +7479,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Open the Update center to see what went wrong.</source>
-        <translation>Neyin ters gittiğini görmek için Güncelleme merkezini açın.</translation>
+        <translation>Neyin ters gittiğini görmek için Güncelleme merkezini aç.</translation>
     </message>
     <message>
         <source>Restart required</source>
@@ -7406,7 +7487,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Restart the computer to finish installing updates.</source>
-        <translation>Güncellemelerin kurulumunu tamamlamak için bilgisayarı yeniden başlatın.</translation>
+        <translation>Güncellemelerin kurulumunu tamamlamak için bilgisayarı yeniden başlat.</translation>
     </message>
     <message>
         <source>Updates are ready</source>
@@ -7537,7 +7618,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Starts linwas-autoupdate.service (asks for your password).</source>
-        <translation>linwas-autoupdate.service hizmetini başlatır (şifrenizi sorar).</translation>
+        <translation>linwas-autoupdate.service hizmetini başlatır (şifreni sorar).</translation>
     </message>
     <message>
         <source>System backups (Timeshift)</source>
@@ -7628,11 +7709,11 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>The program opens on the powerful card from the application menu. In GNOME you can also right-click a program in the app grid to start it on the powerful card once.</source>
-        <translation>Program uygulama menüsünden güçlü kartla açılır. GNOME'da uygulama ızgarasında bir programa sağ tıklayarak onu bir kereliğine güçlü kartla da başlatabilirsiniz.</translation>
+        <translation>Program uygulama menüsünden güçlü kartla açılır. GNOME'da uygulama ızgarasında bir programa sağ tıklayarak onu bir kereliğine güçlü kartla da başlatabilirsin.</translation>
     </message>
     <message>
         <source>Your computer has two graphics cards. To save power, {integrated} draws the desktop; {discrete} is used for the programs you choose below.</source>
-        <translation>Bilgisayarınızda iki ekran kartı var. Güç tasarrufu için masaüstünü {integrated} çiziyor; aşağıda seçtiğiniz programlar {discrete} kullanır.</translation>
+        <translation>Bilgisayarında iki ekran kartı var. Güç tasarrufu için masaüstünü {integrated} çiziyor; aşağıda seçtiğin programlar {discrete} kullanır.</translation>
     </message>
 </context>
 <context>
@@ -7651,11 +7732,11 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Click to rename the folder</source>
-        <translation>Klasörü yeniden adlandırmak için tıklayın</translation>
+        <translation>Klasörü yeniden adlandırmak için tıkla</translation>
     </message>
     <message>
         <source>Drag to reorder · right-click to remove</source>
-        <translation>Sıralamak için sürükleyin · çıkarmak için sağ tıklayın</translation>
+        <translation>Sıralamak için sürükle · çıkarmak için sağ tıkla</translation>
     </message>
     <message>
         <source>Remove from folder</source>
@@ -7678,7 +7759,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Choose at least two programs</source>
-        <translation>En az iki program seçin</translation>
+        <translation>En az iki program seç</translation>
     </message>
     <message>
         <source>Delete</source>
@@ -7698,7 +7779,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Desktop icons are not installed, so folders on the desktop are not visible. After installing, log out and back in.</source>
-        <translation>Masaüstü simgeleri kurulu değil; bu yüzden masaüstündeki klasörler görünmüyor. Kurulumdan sonra oturumu kapatıp yeniden açın.</translation>
+        <translation>Masaüstü simgeleri kurulu değil; bu yüzden masaüstündeki klasörler görünmüyor. Kurulumdan sonra oturumu kapatıp yeniden aç.</translation>
     </message>
     <message>
         <source>Desktop icons are off, so the folder will not appear on the desktop. Turn them on?</source>
@@ -7738,7 +7819,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Put several programs into one folder, like on a phone home screen. The folder sits on the desktop and the taskbar; click it to see its programs. Drop a desktop shortcut on the folder to add it.</source>
-        <translation>Telefonun ana ekranındaki gibi birkaç programı tek klasörde toplayın. Klasör masaüstünde ve görev çubuğunda durur; tıklayınca programları görünür. Eklemek için masaüstündeki bir kısayolu klasörün üstüne bırakın.</translation>
+        <translation>Telefonun ana ekranındaki gibi birkaç programı tek klasörde topla. Klasör masaüstünde ve görev çubuğunda durur; tıklayınca programları görünür. Eklemek için masaüstündeki bir kısayolu klasörün üstüne bırak.</translation>
     </message>
     <message>
         <source>Show on the desktop</source>
@@ -7750,7 +7831,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>You have no folders yet.</source>
-        <translation>Henüz klasörünüz yok.</translation>
+        <translation>Henüz klasörün yok.</translation>
     </message>
     <message>
         <source>{n} programs: {names}</source>
@@ -7761,7 +7842,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     <name>WorkGroupsPage</name>
     <message>
         <source>Add the group switcher to the panel to change groups with one click.</source>
-        <translation>Gruplar arasında tek tıkla geçmek için grup değiştiriciyi panele ekleyin.</translation>
+        <translation>Gruplar arasında tek tıkla geçmek için grup değiştiriciyi panele ekle.</translation>
     </message>
     <message>
         <source>Add to panel</source>
@@ -7801,7 +7882,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Install wmctrl so Linwas can switch groups and move windows.</source>
-        <translation>Linwas'ın gruplar arasında geçebilmesi ve pencere taşıyabilmesi için wmctrl kurun.</translation>
+        <translation>Linwas'ın gruplar arasında geçebilmesi ve pencere taşıyabilmesi için wmctrl kur.</translation>
     </message>
     <message>
         <source>Install {name}</source>
@@ -7809,7 +7890,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Keep different jobs apart: each group (for example Project, E-mail, Games) is a separate virtual desktop, and the taskbar shows only that group's windows. Programs you add to a group can always open there.</source>
-        <translation>Farklı işleri birbirinden ayırın: her grup (ör. Proje, E-posta, Oyun) ayrı bir sanal masaüstüdür ve görev çubuğu yalnızca o grubun pencerelerini gösterir. Gruba eklediğiniz programlar hep orada açılabilir.</translation>
+        <translation>Farklı işleri birbirinden ayır: her grup (ör. Proje, E-posta, Oyun) ayrı bir sanal masaüstüdür ve görev çubuğu yalnızca o grubun pencerelerini gösterir. Gruba eklediğin programlar hep orada açılabilir.</translation>
     </message>
     <message>
         <source>Linwas can switch groups and move windows.</source>
@@ -7825,7 +7906,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>No programs yet. Programs you add open together with "Open".</source>
-        <translation>Henüz program yok. Eklediğiniz programlar "Aç" ile birlikte başlar.</translation>
+        <translation>Henüz program yok. Eklediğin programlar "Aç" ile birlikte başlar.</translation>
     </message>
     <message>
         <source>No taskbar was found that Linwas can set up.</source>
@@ -7833,7 +7914,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>On Wayland, Linwas cannot switch groups or move windows itself. Use the group switcher on the panel, or Super+Page Up / Page Down; Super+Shift+Page Up / Page Down moves the window. Programs still open in their group.</source>
-        <translation>Wayland'de Linwas gruplar arasında kendisi geçemez ve pencere taşıyamaz. Paneldeki grup değiştiriciyi ya da Super+Page Up / Page Down kısayolunu kullanın; Super+Shift+Page Up / Page Down pencereyi taşır. Programlar yine kendi gruplarında açılır.</translation>
+        <translation>Wayland'de Linwas gruplar arasında kendisi geçemez ve pencere taşıyamaz. Paneldeki grup değiştiriciyi ya da Super+Page Up / Page Down kısayolunu kullan; Super+Shift+Page Up / Page Down pencereyi taşır. Programlar yine kendi gruplarında açılır.</translation>
     </message>
     <message>
         <source>Open</source>
@@ -7905,7 +7986,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>You have no groups yet.</source>
-        <translation>Henüz grubunuz yok.</translation>
+        <translation>Henüz grubun yok.</translation>
     </message>
 </context>
 <context>
@@ -7916,7 +7997,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Keep the taskbar tidy: the windows of the programs you choose (for example a browser, a mail program and a chat program) gather under one button on the panel. Click the button to see the windows with previews and switch between them.</source>
-        <translation>Görev çubuğunu sade tutun: seçtiğiniz programların (örneğin tarayıcı, e-posta ve sohbet programı) pencereleri paneldeki tek bir düğmede toplanır. Düğmeye tıklayınca pencereleri önizlemeleriyle görür, aralarında geçiş yaparsınız.</translation>
+        <translation>Görev çubuğunu sade tut: seçtiğin programların (örneğin tarayıcı, e-posta ve sohbet programı) pencereleri paneldeki tek bir düğmede toplanır. Düğmeye tıklayınca pencereleri önizlemeleriyle görür, aralarında geçiş yaparsın.</translation>
     </message>
     <message>
         <source>Setup</source>
@@ -7928,7 +8009,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>You have no window groups yet.</source>
-        <translation>Henüz pencere grubunuz yok.</translation>
+        <translation>Henüz pencere grubun yok.</translation>
     </message>
     <message>
         <source>Window groups work on GNOME {low}–{high} for now.</source>
@@ -7956,7 +8037,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>The extension could not start. Reinstall it, then log out and back in.</source>
-        <translation>Eklenti başlatılamadı. Yeniden kurun, sonra oturumu kapatıp açın.</translation>
+        <translation>Eklenti başlatılamadı. Yeniden kur, sonra oturumu kapatıp aç.</translation>
     </message>
     <message>
         <source>Reinstall</source>
@@ -7964,7 +8045,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Log out and back in to start the window groups extension.</source>
-        <translation>Pencere grupları eklentisinin başlaması için oturumu kapatıp yeniden açın.</translation>
+        <translation>Pencere grupları eklentisinin başlaması için oturumu kapatıp yeniden aç.</translation>
     </message>
     <message>
         <source>Grouped programs are hidden from the Dash to Panel taskbar. Programs pinned to the taskbar stay there.</source>
@@ -7980,7 +8061,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Remove the window groups extension? Your groups are kept; the panel buttons disappear.</source>
-        <translation>Pencere grupları eklentisi kaldırılsın mı? Gruplarınız korunur; paneldeki düğmeler kaybolur.</translation>
+        <translation>Pencere grupları eklentisi kaldırılsın mı? Grupların korunur; paneldeki düğmeler kaybolur.</translation>
     </message>
     <message>
         <source>No open windows</source>
@@ -8008,7 +8089,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>No programs yet. Choose the programs whose windows go under this button.</source>
-        <translation>Henüz program yok. Pencereleri bu düğmede toplanacak programları seçin.</translation>
+        <translation>Henüz program yok. Pencereleri bu düğmede toplanacak programları seç.</translation>
     </message>
     <message>
         <source>Group name:</source>
@@ -8047,7 +8128,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>%1 program(s) can be installed both ways; choose for each.</source>
-        <translation>%1 program iki yolla da kurulabilir; her biri için seçin.</translation>
+        <translation>%1 program iki yolla da kurulabilir; her biri için seç.</translation>
     </message>
     <message>
         <source>%1 · %2 · %3</source>
@@ -8067,11 +8148,11 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Bringing your data…</source>
-        <translation>Verileriniz getiriliyor…</translation>
+        <translation>Verilerin getiriliyor…</translation>
     </message>
     <message>
         <source>Check that the destination is writable and try again.</source>
-        <translation>Hedefe yazılabildiğini denetleyip yeniden deneyin.</translation>
+        <translation>Hedefe yazılabildiğini denetleyip yeniden dene.</translation>
     </message>
     <message>
         <source>Checking which programs are available here…</source>
@@ -8079,7 +8160,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Choose folder</source>
-        <translation>Klasör seçin</translation>
+        <translation>Klasör seç</translation>
     </message>
     <message>
         <source>Choose folder…</source>
@@ -8087,7 +8168,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Choose how each program is installed.</source>
-        <translation>Her programın nasıl kurulacağını seçin.</translation>
+        <translation>Her programın nasıl kurulacağını seç.</translation>
     </message>
     <message>
         <source>Choose package or old home folder…</source>
@@ -8095,7 +8176,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Choose where to save the package.</source>
-        <translation>Paketin nereye kaydedileceğini seçin.</translation>
+        <translation>Paketin nereye kaydedileceğini seç.</translation>
     </message>
     <message>
         <source>Chromium profile</source>
@@ -8151,7 +8232,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Enter the password you chose when creating the package:</source>
-        <translation>Paketi oluştururken seçtiğiniz parolayı girin:</translation>
+        <translation>Paketi oluştururken seçtiğin parolayı gir:</translation>
     </message>
     <message>
         <source>External drive: %1</source>
@@ -8171,7 +8252,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Fonts you installed</source>
-        <translation>Kurduğunuz yazı tipleri</translation>
+        <translation>Kurduğun yazı tipleri</translation>
     </message>
     <message>
         <source>From %1 (%2), created %3.</source>
@@ -8207,7 +8288,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Install the encryption tool first.</source>
-        <translation>Önce şifreleme aracını kurun.</translation>
+        <translation>Önce şifreleme aracını kur.</translation>
     </message>
     <message>
         <source>Installed programs (list; installed again on the new system)</source>
@@ -8219,7 +8300,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Linwas packs your files, program settings, desktop look and program list into one folder. On the new system, open Linwas › Transfer › Bring from another Linux.</source>
-        <translation>Linwas dosyalarınızı, program ayarlarınızı, masaüstü görünümünüzü ve program listenizi tek bir klasörde toplar. Yeni sistemde Linwas › Taşıma › Başka Linux'tan getir'i açın.</translation>
+        <translation>Linwas dosyalarını, program ayarlarını, masaüstü görünümünü ve program listeni tek bir klasörde toplar. Yeni sistemde Linwas › Taşıma › Başka Linux'tan getir'i aç.</translation>
     </message>
     <message>
         <source>Linwas settings, app folders and groups</source>
@@ -8227,11 +8308,11 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Log out and back in to see the desktop settings.</source>
-        <translation>Masaüstü ayarlarını görmek için oturumu kapatıp yeniden açın.</translation>
+        <translation>Masaüstü ayarlarını görmek için oturumu kapatıp yeniden aç.</translation>
     </message>
     <message>
         <source>Menu shortcuts you created</source>
-        <translation>Oluşturduğunuz menü kısayolları</translation>
+        <translation>Oluşturduğun menü kısayolları</translation>
     </message>
     <message>
         <source>Move this computer to another Linux</source>
@@ -8239,11 +8320,11 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Next: install Linwas on the new system, plug in this drive and open Transfer › Bring from another Linux.</source>
-        <translation>Sonraki adım: yeni sisteme Linwas'ı kurun, bu diski takın ve Taşıma › Başka Linux'tan getir'i açın.</translation>
+        <translation>Sonraki adım: yeni sisteme Linwas'ı kur, bu diski tak ve Taşıma › Başka Linux'tan getir'i aç.</translation>
     </message>
     <message>
         <source>No external drive found — plug one in or choose a folder</source>
-        <translation>Harici disk bulunamadı — bir disk takın ya da klasör seçin</translation>
+        <translation>Harici disk bulunamadı — bir disk tak ya da klasör seç</translation>
     </message>
     <message>
         <source>Not available when copying from another partition.</source>
@@ -8259,7 +8340,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Nothing found. Plug in the drive or choose a folder.</source>
-        <translation>Bir şey bulunamadı. Diski takın ya da klasör seçin.</translation>
+        <translation>Bir şey bulunamadı. Diski tak ya da klasör seç.</translation>
     </message>
     <message>
         <source>Old system on this computer</source>
@@ -8291,11 +8372,11 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Plug in the drive with the Linwas transfer package, or choose the old system's partition if it is on this computer.</source>
-        <translation>Linwas taşıma paketinin bulunduğu diski takın ya da eski sistem bu bilgisayardaysa onun bölümünü seçin.</translation>
+        <translation>Linwas taşıma paketinin bulunduğu diski tak ya da eski sistem bu bilgisayardaysa onun bölümünü seç.</translation>
     </message>
     <message>
         <source>Printers on the old system: %1. Add them in Hardware &amp; Printers.</source>
-        <translation>Eski sistemdeki yazıcılar: %1. Donanım ve yazıcılar'dan ekleyin.</translation>
+        <translation>Eski sistemdeki yazıcılar: %1. Donanım ve yazıcılar'dan ekle.</translation>
     </message>
     <message>
         <source>Program</source>
@@ -8311,7 +8392,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Programs will be installed after you confirm (password needed).</source>
-        <translation>Programlar onayınızdan sonra kurulacak (parola gerekir).</translation>
+        <translation>Programlar onayından sonra kurulacak (parola gerekir).</translation>
     </message>
     <message>
         <source>Protect the package with a password</source>
@@ -8347,11 +8428,11 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Select at least one item.</source>
-        <translation>En az bir öğe seçin.</translation>
+        <translation>En az bir öğe seç.</translation>
     </message>
     <message>
         <source>Selected items contain passwords or keys, so the package must have a password. If you forget it, the package cannot be opened.</source>
-        <translation>Seçilen öğelerde şifre ya da anahtar var; bu yüzden paket parolalı olmalı. Parolayı unutursanız paket açılamaz.</translation>
+        <translation>Seçilen öğelerde şifre ya da anahtar var; bu yüzden paket parolalı olmalı. Parolayı unutursan paket açılamaz.</translation>
     </message>
     <message>
         <source>Selected: %1</source>
@@ -8363,7 +8444,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Set the wallpaper yourself: %1</source>
-        <translation>Duvar kâğıdını kendiniz ayarlayın: %1</translation>
+        <translation>Duvar kâğıdını kendin ayarla: %1</translation>
     </message>
     <message>
         <source>Some files could not be copied.</source>
@@ -8431,7 +8512,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Wrong password. Try again.</source>
-        <translation>Parola yanlış. Yeniden deneyin.</translation>
+        <translation>Parola yanlış. Yeniden dene.</translation>
     </message>
     <message>
         <source>contains passwords</source>
@@ -8510,7 +8591,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Check</source>
-        <translation>Göz atın</translation>
+        <translation>Göz at</translation>
     </message>
     <message>
         <source>Close</source>
@@ -8674,7 +8755,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Needs attention</source>
-        <translation>İlgilenin</translation>
+        <translation>İlgilen</translation>
     </message>
     <message>
         <source>Network and Bluetooth</source>
@@ -9069,7 +9150,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Choose how the taskbar looks and add a media control. Changes appear on the desktop right away. (Windows: Taskbar settings · macOS: Dock &amp; Menu Bar)</source>
-        <translation>Görev çubuğunun görünümünü seçin ve medya kontrolü ekleyin. Değişiklikler masaüstünde hemen görünür. (Windows: Görev çubuğu ayarları · macOS: Dock ve Menü Çubuğu)</translation>
+        <translation>Görev çubuğunun görünümünü seç ve medya kontrolü ekle. Değişiklikler masaüstünde hemen görünür. (Windows: Görev çubuğu ayarları · macOS: Dock ve Menü Çubuğu)</translation>
     </message>
     <message>
         <source>Color</source>
@@ -9105,7 +9186,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Install the Linwas taskbar extension to use these settings.</source>
-        <translation>Bu ayarları kullanmak için Linwas görev çubuğu eklentisini kurun.</translation>
+        <translation>Bu ayarları kullanmak için Linwas görev çubuğu eklentisini kur.</translation>
     </message>
     <message>
         <source>Install the Windows-style taskbar (Dash to Panel)</source>
@@ -9237,7 +9318,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>The extension could not start. Reinstall it, then log out and back in.</source>
-        <translation>Eklenti başlayamadı. Yeniden kurun, sonra oturumu kapatıp açın.</translation>
+        <translation>Eklenti başlayamadı. Yeniden kur, sonra oturumu kapatıp aç.</translation>
     </message>
     <message>
         <source>The taskbar returns to its normal look. Remove the extension?</source>
@@ -9301,11 +9382,11 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Installed. GNOME starts new extensions after a restart: log out and back in once. (On X11 you can also press Alt+F2, type r and press Enter; open windows stay open.)</source>
-        <translation>Kuruldu. GNOME yeni eklentileri yeniden başlayınca çalıştırır: oturumu bir kez kapatıp açın. (X11'de Alt+F2'ye basıp r yazıp Enter'a da basabilirsiniz; açık pencereler kapanmaz.)</translation>
+        <translation>Kuruldu. GNOME yeni eklentileri yeniden başlayınca çalıştırır: oturumu bir kez kapatıp aç. (X11'de Alt+F2'ye basıp r yazıp Enter'a da basabilirsin; açık pencereler kapanmaz.)</translation>
     </message>
     <message>
         <source>It has a taskbar at the bottom, a start menu and minimize/maximize buttons. You can fine-tune it in the system settings.</source>
-        <translation>Altta görev çubuğu, başlat menüsü ve küçült/büyüt düğmeleri zaten var. İnce ayarları sistem ayarlarından yapabilirsiniz.</translation>
+        <translation>Altta görev çubuğu, başlat menüsü ve küçült/büyüt düğmeleri zaten var. İnce ayarları sistem ayarlarından yapabilirsin.</translation>
     </message>
     <message>
         <source>Look and media (Linwas taskbar extension)</source>
@@ -9329,15 +9410,15 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Your desktop already looks like Windows</source>
-        <translation>Masaüstünüz zaten Windows'a benziyor</translation>
+        <translation>Masaüstün zaten Windows'a benziyor</translation>
     </message>
     <message>
         <source>Log out and back in first</source>
-        <translation>Önce oturumu kapatıp açın</translation>
+        <translation>Önce oturumu kapatıp aç</translation>
     </message>
     <message>
         <source>The newly installed taskbar starts after you log out and back in once. Nothing was changed; choose this layout again afterwards.</source>
-        <translation>Yeni kurulan görev çubuğu oturumu bir kez kapatıp açınca çalışır. Hiçbir şey değiştirilmedi; sonra bu düzeni yeniden seçin.</translation>
+        <translation>Yeni kurulan görev çubuğu oturumu bir kez kapatıp açınca çalışır. Hiçbir şey değiştirilmedi; sonra bu düzeni yeniden seç.</translation>
     </message>
     <message>
         <source>Menus and cards</source>
@@ -9396,15 +9477,15 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Select a Linwas program folder to ungroup it.</source>
-        <translation>Çözmek için bir Linwas program klasörü seçin.</translation>
+        <translation>Çözmek için bir Linwas program klasörü seç.</translation>
     </message>
     <message>
         <source>Select program shortcuts on the desktop to put them in a folder.</source>
-        <translation>Klasöre koymak için masaüstünde program kısayollarını seçin.</translation>
+        <translation>Klasöre koymak için masaüstünde program kısayollarını seç.</translation>
     </message>
     <message>
         <source>There are no folders yet. Use "Group in a folder" to create one.</source>
-        <translation>Henüz klasör yok. Oluşturmak için "Klasörde grupla"yı kullanın.</translation>
+        <translation>Henüz klasör yok. Oluşturmak için "Klasörde grupla"yı kullan.</translation>
     </message>
     <message>
         <source>Ungroup "{name}"? Its programs return to the desktop.</source>
@@ -9538,10 +9619,6 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
         <translation>LibreOffice {version} kurulu.</translation>
     </message>
     <message>
-        <source>Makes LibreOffice look and work like Microsoft Office: a simple ribbon, a File menu inside the window, Word/Excel/PowerPoint formats and automatic saving. Your settings here only affect you.</source>
-        <translation>LibreOffice'i Microsoft Office gibi gösterir ve çalıştırır: sade şerit, pencere içinde Dosya menüsü, Word/Excel/PowerPoint biçimleri ve otomatik kaydetme. Buradaki ayarların yalnız seni etkiler.</translation>
-    </message>
-    <message>
         <source>Off</source>
         <translation>Kapalı</translation>
     </message>
@@ -9612,6 +9689,10 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     <message>
         <source>✓ Office look {version} is installed. Simple ribbon: {apps}.</source>
         <translation>✓ Office görünümü {version} kurulu. Sade şerit: {apps}.</translation>
+    </message>
+    <message>
+        <source>Makes LibreOffice look and work like Microsoft Office: a simple ribbon, a File menu inside the window, Word/Excel/PowerPoint formats and automatic saving. Your settings here only affect you.</source>
+        <translation>LibreOffice'i Microsoft Office gibi gösterir ve çalıştırır: sade şerit, pencere içinde Dosya menüsü, Word/Excel/PowerPoint biçimleri ve otomatik kaydetme. Buradaki ayarların yalnız seni etkiler.</translation>
     </message>
 </context>
 <context>
@@ -10007,15 +10088,15 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     <name>NetworkProfileDialog</name>
     <message>
         <source>Enter a valid IP address, for example 192.168.1.50.</source>
-        <translation>Geçerli bir IP adresi girin, örneğin 192.168.1.50.</translation>
+        <translation>Geçerli bir IP adresi gir, örneğin 192.168.1.50.</translation>
     </message>
     <message>
         <source>Enter a valid subnet mask, for example 255.255.255.0 (or 24).</source>
-        <translation>Geçerli bir alt ağ maskesi girin, örneğin 255.255.255.0 (ya da 24).</translation>
+        <translation>Geçerli bir alt ağ maskesi gir, örneğin 255.255.255.0 (ya da 24).</translation>
     </message>
     <message>
         <source>Enter a valid router address, for example 192.168.1.1.</source>
-        <translation>Geçerli bir router adresi girin, örneğin 192.168.1.1.</translation>
+        <translation>Geçerli bir router adresi gir, örneğin 192.168.1.1.</translation>
     </message>
     <message>
         <source>The router address must be in the same network as the IP address.</source>
@@ -10023,15 +10104,15 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Enter valid DNS server addresses (up to three, all different).</source>
-        <translation>Geçerli DNS sunucu adresleri girin (en çok üç, hepsi farklı).</translation>
+        <translation>Geçerli DNS sunucu adresleri gir (en çok üç, hepsi farklı).</translation>
     </message>
     <message>
         <source>You can use at most three DNS servers.</source>
-        <translation>En çok üç DNS sunucusu kullanabilirsiniz.</translation>
+        <translation>En çok üç DNS sunucusu kullanabilirsin.</translation>
     </message>
     <message>
         <source>With a manual IP address, choose a DNS server too (for example your router's address).</source>
-        <translation>Elle IP adresiyle birlikte bir DNS sunucusu da seçin (örneğin router'ınızın adresi).</translation>
+        <translation>Elle IP adresiyle birlikte bir DNS sunucusu da seç (örneğin router'ının adresi).</translation>
     </message>
     <message>
         <source>These settings are not valid.</source>
@@ -10173,7 +10254,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Create a Wi-Fi network that your phone and other devices can join.</source>
-        <translation>Telefonunuzun ve diğer cihazların bağlanabileceği bir Wi-Fi ağı oluşturun.</translation>
+        <translation>Telefonunun ve diğer cihazların bağlanabileceği bir Wi-Fi ağı oluştur.</translation>
     </message>
     <message>
         <source>Hotspot</source>
@@ -10244,7 +10325,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Leave empty to use the name the device reports.</source>
-        <translation>Boş bırakırsanız cihazın kendi bildirdiği ad kullanılır.</translation>
+        <translation>Boş bırakırsan cihazın kendi bildirdiği ad kullanılır.</translation>
     </message>
     <message>
         <source>Name:</source>
@@ -10280,7 +10361,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>It is hidden from nearby devices. Make it visible to pair a phone with it.</source>
-        <translation>Yakındaki cihazlardan gizli. Bir telefonu eşleştirmek için görünür yapın.</translation>
+        <translation>Yakındaki cihazlardan gizli. Bir telefonu eşleştirmek için görünür yap.</translation>
     </message>
     <message>
         <source>It is visible to nearby devices for a few minutes.</source>
@@ -10367,7 +10448,7 @@ Bu ekranı kaçırırsanız sürücü yüklenmez; anahtarı Sürücüler sayfas�
     </message>
     <message>
         <source>Nothing is changed for you: “Review settings” only opens the settings, where you can undo anything.</source>
-        <translation>Sizin yerinize hiçbir şey değiştirilmez: “Ayarlara bak” yalnızca ayarları açar, her değişikliği orada geri alabilirsiniz.</translation>
+        <translation>Senin yerine hiçbir şey değiştirilmez: “Ayarlara bak” yalnızca ayarları açar, her değişikliği orada geri alabilirsin.</translation>
     </message>
 </context>
 <context>
